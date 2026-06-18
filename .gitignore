@@ -10,3 +10,5 @@ data/*.log
 data/digests/
 *.out.log
 *.err.log
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
