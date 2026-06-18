@@ -1,0 +1,694 @@
+[
+  {
+    "family": "momentum_trend",
+    "economic_thesis": "Medium-term cross-sectional momentum (the classic 12-1 / Jegadeesh-Titman effect): stocks that have outperformed over a multi-month formation window, after EXCLUDING the most recent ~1 month, continue to outperform over the next horizon. The recent-month exclusion is critical \u2014 it strips out the short-term reversal that the existing pool harvests, so what remains is pure trend-continuation. Economically this is the OPPOSITE sign to the submitted pool (which is all rank(-returns)/reversal x volume-shock). The risk premium has two named sources: (1) behavioral bias \u2014 investor underreaction to gradual information diffusion and the disposition effect (selling winners too early / holding losers), which causes prices to drift toward fundamentals slowly; (2) risk compensation \u2014 momentum loads on a time-varying business-cycle / crash-risk premium (Daniel-Moskowitz momentum crashes), so it pays for bearing that tail. Because the leg is built from formation-minus-recent return differences rather than -returns x volume ratios, both the sign and the construction are structurally decorrelated from the reversal pool. Longer formation windows (60-120d) plus decay 12-16 keep turnover in the 15-35% band, unlike the high-turnover 1-day reversal family. Neutralization is INDUSTRY/SECTOR per the momentum heuristic (momentum is largely an industry-rotation phenomenon, so group-neutralizing isolates the within-industry stock-selection edge and lifts robust-universe Sharpe).",
+    "candidates": [
+      {
+        "expression": "rank(ts_delta(close, 120) - ts_delta(close, 20))",
+        "hypothesis": "Classic 6-month-minus-1-month price momentum. ts_delta(close,120) captures the ~6mo formation drift; subtracting ts_delta(close,20) removes the most-recent-month move that carries short-term reversal. The residual is pure trend continuation: long persistent winners, short persistent losers. Investors underreact to slow information diffusion, so the drift persists over the next month.",
+        "decorrelation_rationale": "Opposite sign to the reversal pool (this is +momentum, the pool is -returns) and contains NO volume leg and NO 1-day return term, so it cannot share the pool's -returns x volume-shock mechanism. The 20-day subtraction explicitly removes the short-term-reversal component the pool exploits.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "15-25%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean(returns, 60) - ts_mean(returns, 10))",
+        "hypothesis": "Return-space analogue of 12-1 momentum: average daily return over the 60-day formation window minus the average over the recent 10 days. Long stocks whose longer-run mean return exceeds their recent mean (sustained winners not yet faded), short the reverse. Uses the returns field directly (units-safe) rather than a price delta, giving a slightly different cross-sectional ranking than the close-delta version.",
+        "decorrelation_rationale": "Positive momentum sign (opposite of pool's rank(-returns)). The recent-10d mean is SUBTRACTED, not multiplied by volume, so it removes rather than amplifies the short-term-reversal signal the pool trades. No volume participation leg at all.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 14,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "20-30%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_regression(close, ts_step(1), 60, rettype=2))",
+        "hypothesis": "Trend-strength via the slope of a 60-day OLS regression of close on time (rettype=2 = slope). A positive, steep slope = a clean uptrend; negative = downtrend. This ranks stocks by the smoothness/steepness of their price trend rather than raw point-to-point return, capturing trend QUALITY. Trend-followers and slow-diffusing fundamentals create persistent slopes that continue.",
+        "decorrelation_rationale": "Mechanism is a time regression slope, an entirely different operator family from the pool's rank/ts_mean/ratio construction \u2014 per the self-correlation saturation rule, a genuinely new operator family is what unlocks decorrelation. No returns term, no volume term, positive trend sign.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "sector",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "15-25%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_av_diff(close, 120) - ts_av_diff(close, 20), industry)",
+        "hypothesis": "Within-industry relative momentum. ts_av_diff(close,d) = close minus its d-day mean, a deviation-from-trend measure; the 120-minus-20 difference isolates medium-term trend strength net of the recent move. group_rank within industry builds the neutralization INTO the signal so what is tested is what is scored, and isolates stock-selection momentum from pure industry rotation.",
+        "decorrelation_rationale": "Group-relative construction plus the ts_av_diff operator family is structurally unlike the pool's market-wide rank(-returns) x volume. Positive momentum sign, no volume leg, and the in-template group_rank changes portfolio construction so PnL correlation to the reversal pool stays low.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "18-28%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_zscore(close, 120) - ts_zscore(close, 20))",
+        "hypothesis": "Normalized trend persistence. ts_zscore(close,120) measures how extended price is versus its 120-day mean in std units; subtracting the 20-day z-score nets out the recent stretch. A high residual means a durable medium-term uptrend that has not just spiked recently. Standardizing by each stock's own volatility makes the momentum comparison fair across calm and volatile names.",
+        "decorrelation_rationale": "ts_zscore operator family (volatility-standardized) differs from both the close-delta and return-mean momentum variants AND from the pool's raw -returns x volume. Positive trend sign; the 20d z-score subtraction removes the short-term move the reversal pool harvests.",
+        "risk_premium": "risk_compensation",
+        "settings": {
+          "decay": 14,
+          "neutralization": "sector",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "20-30%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(sign(ts_mean(returns, 60) - ts_mean(returns, 10)) * ts_rank(volume, 60))",
+        "hypothesis": "Volume-CONFIRMED momentum. Take the direction (sign) of medium-term momentum (60d minus recent 10d mean return) and scale conviction by where today's volume ranks in its own 60-day history (ts_rank). Trends accompanied by elevated participation are more informationally grounded and persist longer \u2014 momentum on rising volume is higher quality than momentum on fading volume.",
+        "decorrelation_rationale": "Volume enters as ts_rank(volume,60) (a self-relative time-series rank) multiplying the SIGN of momentum \u2014 fundamentally different from the pool's volume/ts_mean(volume,N) cross-sectional ratio multiplying -returns. Momentum sign is positive, and sign() discretizes direction so it shares no magnitude structure with the reversal pool.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.03,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "25-35%",
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "candle_range_reversal",
+    "economic_thesis": "Intraday \"body-vs-range\" reversal: a candle that opens high and closes near its low (large positive (open-close)/(high-low)) reflects within-day selling pressure that overshoots \u2014 liquidity-demanding sellers (forced/impatient flow, end-of-day rebalancing, retail loss-realization) push the close to the bottom of the day's range, and market-makers who absorbed that inventory require compensation to revert it the next day. The signal is the close's POSITION within the day's high-low range (a bounded path observable), NOT the close-to-close return the existing pool trades. Two risk premia: (1) liquidity provision \u2014 paying MMs to warehouse end-of-day imbalance, and (2) behavioral bias \u2014 disposition/anchoring that makes intraday moves to range extremes over-extend. Smoothing the candle ratio over 3-5 days converts a noisy one-day path into a persistent \"where in the range does this name keep closing\" tilt, which is what cuts turnover and lifts fitness above 1, while the range-normalization (denominator high-low) makes it scale-free and naturally decorrelated from raw return magnitude.",
+    "candidates": [
+      {
+        "expression": "rank(ts_mean((open - close) / (high - low), 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+        "hypothesis": "The direct rescue of the Sharpe-2.12/Fitness-0.98 near-miss. Smooth the body-vs-range candle ratio over 5 days (persistent intraday selling-pressure tilt) and confirm with a SLOW participation ratio (20d vs 120d volume baseline) instead of the original raw same-day volume shock. Slower volume leg + 5d smoothing + decay 14 should drop turnover from 62% into the 20s and push fitness above 1 while keeping Sharpe near 2.",
+        "decorrelation_rationale": "Keys on close-POSITION-within-range (bounded path observable), not close-to-close returns; volume leg is a slow 20/120 participation baseline, not the raw volume/ts_mean(volume,20) shock that the submitted pool uses.",
+        "risk_premium": "liquidity_provision",
+        "expected_turnover_band": "20-30%",
+        "settings": {
+          "decay": 14,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((open - close) / (high - low), 3)) * rank(ts_mean(volume, 5) / ts_mean(volume, 120))",
+        "hypothesis": "Faster, sharper variant: 3-day candle smoothing keeps more of the reversal edge, paired with a smoothed short/long volume ratio (5d vs 120d) which the handover found gives the cleanest self-correlation among volume legs. Heavier decay (16) + tight truncation (0.03) compensates for the faster signal to keep turnover and fitness in band.",
+        "decorrelation_rationale": "Same range-position mechanism; the ts_mean(volume,5)/ts_mean(volume,120) leg is explicitly the cleanest-self-corr volume structure per handover and is structurally distinct from the pool's raw-volume multiplier.",
+        "risk_premium": "liquidity_provision",
+        "expected_turnover_band": "22-32%",
+        "settings": {
+          "decay": 16,
+          "neutralization": "subindustry",
+          "truncation": 0.03,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((close - low - (high - close)) / (high - low), 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+        "hypothesis": "Close-Location-Value reformulation: (close-low)-(high-close) over range measures where the close sits relative to BOTH extremes (the canonical Williams %R / CLV body indicator), a richer encoding than open-close. Stocks repeatedly closing near the LOW of their range (negative CLV) revert up. Smoothed 5d, slow volume confirmation, decay 12.",
+        "decorrelation_rationale": "Uses a different range observable (close vs high AND low, ignoring open entirely) so it is mechanically independent of both the open-close body candidates and the close-to-close return pool.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "20-30%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((open - close) / (high - low), 5)) + rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+        "hypothesis": "Additive blend instead of product. The handover proved additive composites materially lower interaction risk and turnover (the only candle/volume submission that became an anchor was additive). Neither leg needs to be simultaneously extreme, so weights are smoother \u2014 natural fitness booster. Decay 12, truncation 0.05.",
+        "decorrelation_rationale": "Additive (not multiplicative) construction produces a fundamentally different weight surface from every pool member (all products), so its PnL profile diverges even sharing inputs; lowest-turnover candidate of the set.",
+        "risk_premium": "liquidity_provision",
+        "expected_turnover_band": "15-25%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((open - close) / (high - low), 5)) * rank(-ts_std_dev(returns, 20))",
+        "hypothesis": "Range-reversal gated by a LOW-VOLATILITY/defensive leg instead of volume. Body-vs-range reversal is most reliable in calm names where range-extreme closes are genuine imbalance rather than news-driven repricing; weight up low-vol stocks. This swaps the entire confirmation mechanism off the volume axis, the strongest decorrelator available.",
+        "decorrelation_rationale": "Contains NO volume term at all and NO close-to-close return term \u2014 the second leg is realized-vol defensiveness \u2014 so it shares zero economic mechanism with the volume-shock pool.",
+        "risk_premium": "risk_compensation",
+        "expected_turnover_band": "18-28%",
+        "settings": {
+          "decay": 14,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((open - close) / (high - low), 5) - ts_mean((open - close) / (high - low), 20))",
+        "hypothesis": "Self-referential de-trended candle signal: short-window (5d) body-vs-range MINUS its own 20d baseline isolates the RECENT shift in intraday selling pressure relative to the stock's normal range-closing behavior, removing the persistent structural tilt. Single-mechanism, single-dataset (PV only), no volume leg \u2014 cleanest economic-interpretability and least likely to correlate.",
+        "decorrelation_rationale": "Pure intraday range-anomaly signal with no volume and no return leg; the 5d-minus-20d self-difference makes it an acceleration measure, structurally orthogonal to every level-based product in the pool.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "25-35%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "market",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "vwap_dislocation",
+    "economic_thesis": "Intraday VWAP dislocation reversal captures a liquidity-provision premium that is mechanically distinct from the pool's close-to-close reversal. VWAP is the volume-weighted \"fair\" transaction price of the day; (vwap-close)/close measures WHERE within the day price settled relative to that fair price, not how much it moved day-over-day. When close prints well below VWAP, late-session order flow was dominated by impatient liquidity-demanders (forced sellers, EOD rebalancers, index/ETF basket trades) who paid the spread to liquidity providers; that pressure is transient and the gap reverts the next day as the liquidity provider unwinds. Two risk-premium sources: (1) liquidity provision \u2014 the alpha is the compensation earned for absorbing end-of-day demand imbalance; (2) behavioral bias \u2014 disposition/attention-driven late-day selling overshoots. The signal is intentionally SMOOTHED with ts_mean(...,5) (raw gap had Fitness 0.69 in the handover) so it captures persistent dislocation rather than one-day microstructure noise, which both cuts turnover into the 15-35% band and lowers correlation to the same-day-return pool. Slow or absent volume legs (ts_mean(vol,20)/ts_mean(vol,120) or none) avoid the raw same-day volume-shock term that drives the pool's self-correlation.",
+    "candidates": [
+      {
+        "expression": "rank(ts_mean((vwap - close) / close, 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+        "hypothesis": "Stocks closing persistently below their 5-day-smoothed VWAP have absorbed transient end-of-day selling pressure and revert; conviction scaled by a slow medium-vs-long volume participation ratio rather than a raw same-day volume shock. The smoothing rescues the Fitness that the raw gap (0.69) failed.",
+        "decorrelation_rationale": "Long leg is intraday close-vs-VWAP dislocation, not close-to-close return sign, so it loads on a different mechanism than rank(-returns); the volume leg is a slow 20/120 ratio with no raw same-day volume term, removing the volume-shock factor that drives the pool's self-correlation.",
+        "risk_premium": "liquidity_provision",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "subindustry",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "expected_turnover_band": "20-30%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_mean((vwap - close) / close, 5), subindustry)",
+        "hypothesis": "Within each subindustry, rank stocks by how far below their smoothed VWAP they closed; go long the most dislocated names relative to peers. Pure relative-dislocation reversal with no volume term and no cross-sectional return sign.",
+        "decorrelation_rationale": "Carries NO volume leg at all and uses group_rank within subindustry instead of global rank-of-returns; the pool universally multiplies by a volume rank, so dropping that term plus peer-relative ranking makes this structurally orthogonal to every submitted alpha. Neutralization is built into the template (group_rank) so what is tested is what is scored.",
+        "risk_premium": "liquidity_provision",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "subindustry",
+          "decay": 14,
+          "truncation": 0.05
+        },
+        "expected_turnover_band": "18-28%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_zscore((vwap - close) / close, 10)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+        "hypothesis": "Normalize each stock's VWAP gap by its own recent 10-day distribution (ts_zscore) so the signal fires on ABNORMAL dislocation rather than the level; an abnormally large negative gap is the strongest reversal candidate. Slow volume ratio scales conviction.",
+        "decorrelation_rationale": "ts_zscore self-normalizes per-name over a 10-day window, a transform absent from the entire pool, and the underlying field is the intraday VWAP gap not the return; this both changes the operator family and the economic input, keeping PnL correlation low to the reversal-x-volume cluster.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "subindustry",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "expected_turnover_band": "22-32%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean((vwap - close) / (high - low), 5)) * rank(ts_mean(volume, 5) / ts_mean(volume, 120))",
+        "hypothesis": "Scale the VWAP-vs-close gap by the day's true intraday range (high-low) so the dislocation is measured as a fraction of how much the stock could have moved; closing far below VWAP within a wide range signals exhausted late-day selling. Slow 5/120 volume ratio.",
+        "decorrelation_rationale": "Denominator is the intraday range (high-low), a pure candle/microstructure quantity that does not appear anywhere in the close-to-close pool; this anchors the signal to within-day geometry rather than daily returns, and the 5/120 volume ratio is a slow participation term, not a same-day shock.",
+        "risk_premium": "market_friction",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "subindustry",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "expected_turnover_band": "20-30%",
+        "locally_validated": true
+      },
+      {
+        "expression": "trade_when(volume > adv20, rank(ts_mean((vwap - close) / close, 5)), -1)",
+        "hypothesis": "Only take the smoothed VWAP-dislocation reversal position on days when volume exceeds the 20-day average dollar-volume (adv20), i.e. when end-of-day liquidity demand was genuinely elevated; otherwise hold/close. This conditions the liquidity-provision premium on the regime where it actually exists.",
+        "decorrelation_rationale": "Built on trade_when, a conditional operator family the entire pool ignores (pool is pure rank-arithmetic); the high-volume gate creates a sparse, regime-dependent position path whose time-series differs sharply from the always-on reversal-x-volume alphas, suppressing PnL correlation even though the core view is dislocation reversal.",
+        "risk_premium": "liquidity_provision",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "market",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "expected_turnover_band": "25-35%",
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "lowvol_defensive",
+    "economic_thesis": "The low-risk anomaly: low-beta and low-idiosyncratic-volatility stocks earn higher risk-adjusted returns than CAPM predicts (Frazzini-Pedersen \"Betting Against Beta\"; Ang-Hodrick-Xing-Zhang \"low idiosyncratic-vol\" puzzle). Drivers are (a) leverage-constrained / benchmark-tracking investors who cannot lever low-risk assets so they overpay for high-beta/high-vol \"lottery\" names, leaving low-risk names cheap (market friction + behavioral lottery-preference bias); (b) compensation for providing the unglamorous, low-attention defensive exposure that crowded momentum/reversal traders ignore. Crucially the binding state variable here is the LEVEL of conditional risk (beta, residual vol, downside semivariance, vol-of-vol), measured over 60-120d windows \u2014 NOT the sign of the last 1-day return. This is mechanically orthogonal to the submitted pool, which is entirely short-term price-reversal (sign of recent return) multiplied by relative volume. A stock can be a low-vol long here while being a reversal short there, so the cross-sectional rankings decouple.",
+    "candidates": [
+      {
+        "expression": "rank(-ts_mean(ts_std_dev(group_neutralize(returns, market), 60), 5))",
+        "hypothesis": "Pure idiosyncratic-volatility anomaly. Strip the market component from daily returns (group_neutralize by market), measure the 60-day std of the residual = stock-specific idio-vol, then go long LOW idio-vol names. Ang-Hodrick-Xing-Zhang showed high-idio-vol stocks subsequently underperform (lottery-preference overpricing). The 5-day ts_mean smooths the vol estimate to cut turnover. This is a level-of-risk signal, not a return-direction signal.",
+        "decorrelation_rationale": "Ranks stocks by residual-vol LEVEL (a 60d second moment of market-neutral returns), with no dependence on the sign of recent returns or on volume \u2014 the two ingredients of every alpha in the submitted reversal x volume pool. A low-idio-vol long can be a reversal short, so the cross-sections decouple.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "15-25%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_mean(ts_regression(returns, group_mean(returns, 1, market), 120, rettype=2), 5))",
+        "hypothesis": "Betting-Against-Beta (Frazzini-Pedersen). Estimate each stock's market beta as the 120-day rolling regression slope of its returns on the equal-weighted market return (group_mean over market), then go long LOW beta / short HIGH beta. Leverage-constrained investors bid up high-beta names, so low-beta names are systematically cheap on a risk-adjusted basis. 120d window + 5d smoothing keep beta stable and turnover low.",
+        "decorrelation_rationale": "Signal is a 120d regression SLOPE vs the market (systematic-risk loading), a completely different operator family (ts_regression) and economic quantity than rank(-returns)*volume. Beta ranking is near-orthogonal to one-day reversal ranking.",
+        "risk_premium": "market_friction",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "12-22%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_mean(ts_std_dev(min(returns, 0), 60), 5))",
+        "hypothesis": "Downside-semivariance defensive tilt. Investors disproportionately fear and avoid downside risk; stocks with high realized downside volatility (std of only the negative daily returns) carry a crash-fear premium and tend to be overpriced relative to their upside. Go long names with LOW downside semideviation \u2014 they are the genuinely defensive, smoothly-compounding names rather than ones that merely look calm on two-sided vol. 5d smoothing reduces turnover.",
+        "decorrelation_rationale": "Uses an asymmetric second moment (std of min(returns,0)) \u2014 a downside-only risk level, not a directional return or volume term. Distinct from both inverse-vol (two-sided) and from reversal x volume, so it adds a third, semivariance mechanism to the family.",
+        "risk_premium": "risk_compensation",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "15-25%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_std_dev(returns, 60)) * rank(ts_av_diff(close, 120))",
+        "hypothesis": "Defensive-quality x slow-trend interaction. The handover proved standalone inverse-vol is weak (Sharpe 0.68, bad 2020) because it is undifferentiated and gets hammered in volatility-collapse rallies. Pairing it with a SLOW trend leg (ts_av_diff(close,120) = price minus its own 120d mean, a long-horizon momentum/uptrend confirmation) fixes the failure mode: prefer low-vol names that are ALSO in a durable uptrend, screening out cheap-falling-knife low-vol stocks. The non-reversal second leg (long-horizon momentum, opposite sign of short reversal) is what the family note asked for.",
+        "decorrelation_rationale": "Both legs are slow: a 60d vol LEVEL and a 120d momentum (price vs long mean). The momentum leg is the OPPOSITE sign of the pool's short-term reversal, and there is no volume term, so this anti-correlates rather than correlates with the reversal x volume anchor.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "18-30%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_corr(returns, group_mean(returns, 1, market), 120)) + rank(ts_mean(returns, 120))",
+        "hypothesis": "Low-co-movement defensive + long-horizon momentum composite (additive blend, in the style of the team's anchor #1). First leg ranks LOW correlation-with-the-market names (co-movement is a beta-like systematic-risk proxy that survives even when single-stock beta is noisy); second leg adds a slow 6-month momentum tilt. Additive form means neither leg needs to be extreme simultaneously, which lowers interaction-driven turnover and broadens the bet \u2014 the same construction lesson that made anchor #1 robust.",
+        "decorrelation_rationale": "Leg 1 is a 120d return-to-market CORRELATION (systematic-risk co-movement), leg 2 is 6-month momentum. Neither is a 1-day reversal and neither uses volume; the momentum sign is opposite the reversal pool, driving the composite away from the existing alphas.",
+        "risk_premium": "market_friction",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "15-28%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_std_dev(returns, 60) / ts_mean(ts_std_dev(returns, 60), 120))",
+        "hypothesis": "Volatility-regime (vol-of-vol / relative-vol) defensive signal. Instead of absolute vol level, rank each stock's CURRENT 60d vol relative to its own trailing 120d-average 60d vol. Go long names whose volatility has compressed below their own norm (calming down) and short those whose vol has spiked above norm. This captures the volatility-mean-reversion / crowding-unwind premium: vol-spiking names are crowded/stressed and underperform, vol-compressing names are stabilizing. Self-scaling by the stock's own vol history removes the cross-sectional high-vol-sector bias that sank naive inverse-vol.",
+        "decorrelation_rationale": "Signal is a RATIO of two vol windows (current vs own-history vol), a relative-vol-regime quantity with no return-sign and no volume input. Fundamentally different operator stack from rank(-returns)*rank(volume/...), so it should sit at low correlation to the reversal x volume pool.",
+        "risk_premium": "liquidity_provision",
+        "settings": {
+          "decay": 16,
+          "neutralization": "subindustry",
+          "truncation": 0.03,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "20-32%",
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "liquidity_volume_structure",
+    "economic_thesis": "The submitted pool is entirely short-term price reversal x volume-shock (rank(-returns) x rank(volume/ts_mean(volume,N))). That family earns the liquidity-provision premium to mean-reversion but is directionally driven by yesterday's signed return. This new family deliberately removes the signed-return leg and instead prices the LEVEL and DYNAMICS of liquidity itself, which are governed by different, well-documented premia: (1) the Amihud (2002) illiquidity premium \u2014 stocks whose prices move a lot per dollar traded require a higher expected return as compensation for price-impact / liquidity risk, so high |return|/dollar-volume forecasts positive returns; (2) the Datar-Naik-Radcliffe / Lee-Swaminathan turnover-overvaluation effect \u2014 high share turnover proxies for speculative attention and disagreement-driven overvaluation, forecasting LOW future returns (short high turnover); (3) the neglected-firm / low-attention premium \u2014 persistently low trading activity (low volume rank) flags under-followed names that earn a return premium as attention reverts; (4) abnormal-volume crowding \u2014 volume spikes mark attention/sentiment peaks that subsequently unwind. Crucially, |returns| (absolute, unsigned) and turnover/volume ranks carry NO directional return information, so they are mechanically orthogonal to rank(-returns); the edge comes from the cross-section of liquidity, not from price direction. All signals are slow-moving (20-22d means, 60d windows) which structurally caps turnover well under 35%.",
+    "candidates": [
+      {
+        "expression": "rank(ts_mean(abs(returns) / (close * volume), 22))",
+        "hypothesis": "Amihud illiquidity premium: |return| per dollar of volume measures price impact / illiquidity. Investors demand a return premium to hold harder-to-trade names, so high average illiquidity over ~1 month forecasts higher returns. The 22-day mean is a stable monthly liquidity state, not a daily shock.",
+        "decorrelation_rationale": "Uses ABSOLUTE returns (magnitude only) divided by dollar volume \u2014 carries no directional/signed-return information, so it cannot align with rank(-returns); it ranks the liquidity LEVEL, a different axis from reversal-x-volume.",
+        "risk_premium": "liquidity_provision",
+        "expected_turnover_band": "10-22%",
+        "settings": {
+          "decay": 8,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_mean(abs(returns) / log(1 + close * volume), 22), subindustry)",
+        "hypothesis": "Same Amihud illiquidity premium but with log dollar-volume in the denominator to compress the heavy right tail of mega-cap turnover, and with subindustry group_rank baked into the template so the within-group illiquidity cross-section is what gets scored (avoids the neutralization-decay trap from knowledge.md).",
+        "decorrelation_rationale": "Absolute-return numerator (no sign) plus an intra-subindustry ranking \u2014 orthogonal to the market-wide signed reversal-x-volume signals, and the log transform + group structure further separate its portfolio weights from the existing pool.",
+        "risk_premium": "liquidity_provision",
+        "expected_turnover_band": "10-20%",
+        "settings": {
+          "decay": 8,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_mean(volume / sharesout, 22))",
+        "hypothesis": "Turnover-overvaluation effect (Datar-Naik-Radcliffe; Lee-Swaminathan): share turnover = volume/shares-outstanding proxies for speculative attention and investor disagreement; high-turnover stocks are systematically overvalued and underperform. Go SHORT high turnover (negative sign), long quiet low-turnover names. Monthly mean keeps turnover of the signal itself low.",
+        "decorrelation_rationale": "Turnover is a pure activity/float ratio with no price-return component at all, so it is mechanically independent of rank(-returns); it taps a behavioral overvaluation premium rather than the reversal liquidity-provision premium in the pool.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "8-18%",
+        "settings": {
+          "decay": 10,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_zscore(ts_mean(volume, 5), 60))",
+        "hypothesis": "Abnormal-volume crowding / attention reversal: z-scoring recent 5-day volume against its 60-day distribution flags stocks experiencing unusual participation spikes. Such attention/sentiment peaks tend to unwind, so go SHORT abnormally high volume (negative sign). This is a volume-structure regime signal, not a return signal.",
+        "decorrelation_rationale": "The signal is built purely from the volume time series (its own z-score), never multiplied by or conditioned on returns, so it shares no factor with reversal-x-volume; it captures volume DYNAMICS/regime rather than a same-day volume shock scaled by price direction.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "15-30%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "market",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(-ts_rank(adv20, 60))",
+        "hypothesis": "Neglected-firm / low-attention premium: ts_rank of 20-day average dollar-volume (adv20) over 60 days measures whether a name is currently among the most- or least-traded relative to its own recent history. Persistently low trading activity flags under-followed, low-attention stocks that earn a premium as coverage/attention mean-reverts; negative sign goes long the quiet names.",
+        "decorrelation_rationale": "Built entirely from adv20 liquidity ranks with zero return input, and bounded by ts_rank (no daily price reaction), so it is orthogonal to the signed reversal pool and to same-day volume-shock signals; it isolates the slow liquidity-attention regime.",
+        "risk_premium": "information_asymmetry",
+        "expected_turnover_band": "8-18%",
+        "settings": {
+          "decay": 10,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "seasonality_longhorizon",
+    "economic_thesis": "Longer-horizon (12-month) effects are a structurally different premium from the team's 1-day reversal x volume-shock pool. Three distinct, well-documented inefficiencies are exploited: (1) DeBondt-Thaler long-term reversal \u2014 stocks that ran up over ~12 months mean-revert as overreaction unwinds, a behavioral premium orthogonal to 1-day microstructure reversal; (2) the 52-week-high anchoring bias (George-Hwang) \u2014 investors anchor to the salient 52-week-high and under-react to good news near it, so distance-from-high predicts returns; (3) Jegadeesh-Titman 12-1 momentum (skip the most recent month to avoid the short-term reversal contamination that the existing pool already harvests). All signals are computed on 250-day windows with no raw-returns x volume interaction, so they cannot collinear with the submitted reversal x volume family, and they are inherently low-turnover (slow-moving 12-month state), directly targeting the fitness/turnover constraint that kills the short-horizon family.",
+    "candidates": [
+      {
+        "expression": "group_rank(-(ts_mean(returns, 250) - ts_mean(returns, 21)), subindustry)",
+        "hypothesis": "Long-term reversal (DeBondt-Thaler overreaction). Stocks with high average daily return over the past 12 months, net of the most recent month, are prior winners that systematically mean-revert over the following months as overreaction corrects. Sign is flipped (long past-losers, short past-winners). Subtracting the 21-day mean removes the short-term-reversal component the existing pool already trades, isolating the slow 12-month overreaction. group_rank within subindustry builds neutralization into the signal so the scored-after-neutralization value matches what is tested.",
+        "decorrelation_rationale": "12-month horizon with the recent month explicitly removed, no volume leg and no rank(-returns) 1-day term, so it shares no mechanism with the 1-day reversal x volume pool.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "8-18%",
+        "locally_validated": true
+      },
+      {
+        "expression": "hump(rank(ts_scale(close, 250)), 0.02)",
+        "hypothesis": "52-week-high anchoring (George-Hwang). ts_scale(close,250) maps today's close to its position within the 252-day [min,max] range, i.e. proximity to the 52-week high. Investors anchor on the salient 52-week high and under-react to news pushing a stock toward it, so stocks near their high keep outperforming (long high-position, short low-position). hump suppresses small day-to-day changes to keep turnover very low.",
+        "decorrelation_rationale": "Pure price-level/range anchoring with no returns or volume term; a 250-day min-max position is economically unrelated to 1-day reversal x volume shock.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 10,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "10-20%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_delay(close, 21) / ts_delay(close, 250))",
+        "hypothesis": "Classic 12-1 cross-sectional momentum (Jegadeesh-Titman). Ratio of price 21 days ago to price 250 days ago is the 11-month return ending one month ago; the recent month is skipped to avoid the short-term reversal effect. Long past-winners, short past-losers; under-reaction to information diffuses slowly over months.",
+        "decorrelation_rationale": "Trend-continuation (opposite sign-direction logic to reversal) over a 250-day window with the recent month skipped, and no volume interaction, so it is orthogonal to and even directionally opposed to the submitted short-term reversal pool.",
+        "risk_premium": "information_asymmetry",
+        "settings": {
+          "decay": 14,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "8-16%",
+        "locally_validated": true
+      },
+      {
+        "expression": "ts_quantile(close, 250, driver=\"gaussian\")",
+        "hypothesis": "Trend-state / 52-week positioning via a distribution-tightened rank. ts_quantile ranks today's close over 250 days and maps it through a gaussian quantile function, giving a smoothed, outlier-robust measure of how high in its annual range the stock sits. High position predicts continuation (anchoring + momentum), low position predicts catch-up; the gaussian driver tames extremes for a cleaner cross-section.",
+        "decorrelation_rationale": "A 250-day time-series quantile of price level with no returns/volume term; the long lookback and level-based construction give a completely different signal footprint from 1-day reversal x volume.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "10-20%",
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_arg_max(close, 250))",
+        "hypothesis": "Recency of the 12-month peak. ts_arg_max returns days since the 250-day maximum close. A small value (peak is recent) flags stocks still near their high (anchoring/momentum continuation); a large value flags stocks long past their peak (stale, prone to further drift or reversal). Ranking this captures the time-structure of the annual high that price-distance alone misses.",
+        "decorrelation_rationale": "Encodes the timing (days-since-peak) of the 12-month high, an integer-time feature unrelated to price-change magnitude or volume, so it cannot correlate with the magnitude-based reversal x volume signals.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 10,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "12-22%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_scale(close, 250) - ts_scale(close, 21), industry)",
+        "hypothesis": "Long-horizon vs short-horizon range-position spread. ts_scale(close,250) is the position in the 12-month range; ts_scale(close,21) is the position in the 1-month range. The difference isolates stocks that sit high on the annual scale but low on the monthly scale (near 52-week high yet recently pulled back = anchoring re-entry) versus the reverse. group_rank within industry bakes in neutralization. Combines the annual anchoring premium with a short-term-pullback filter while staying slow-moving.",
+        "decorrelation_rationale": "A spread of two range-position measures (12m minus 1m) on price levels, with no rank(-returns) and no volume ratio; the dominant 250-day component makes its behavior distinct from the 1-day reversal pool.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.03,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "12-24%",
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "fundamental_value",
+    "economic_thesis": "Cross-sectional value/quality-value premium. Stocks trading cheap relative to fundamental flows and stocks (high earnings/cashflow/book/sales yield per dollar of price or enterprise value), and stocks that are fundamentally productive (high gross profitability), earn a persistent risk-and-mispricing premium. Two named sources: (1) risk_compensation \u2014 cheap, high-yield, levered names carry distress/value risk that the market prices via a premium (Fama-French HML, the value risk factor); (2) behavioral_bias \u2014 investors over-extrapolate glamour-stock growth and systematically under-price boring, cash-generative, profitable firms (Lakonishok-Shleifer-Vishny; Novy-Marx gross profitability), a slow-correcting anchoring/extrapolation error. Horizon is slow (quarterly fundamentals, multi-month revaluation), the opposite end of the spectrum from the team's fast 1-day reversal x volume pool. Ranking is done WITHIN industry/subindustry so the signal isolates 'cheap vs its peers' rather than sector tilts, and uses NO returns/volume/close/vwap term \u2014 so by construction it expresses an orthogonal mechanism (fundamental mispricing) to the existing price-volume reversal family.",
+    "candidates": [
+      {
+        "expression": "group_rank(ts_backfill(cashflow_op, 250) / (enterprise_value + 1), industry)",
+        "hypothesis": "Operating-cashflow yield on enterprise value is the hardest-to-fake value metric (cash, not accrual earnings). High CFO/EV firms within an industry are cheap relative to the cash they actually generate; the market under-rewards unglamorous cash compounders (behavioral) and demands a premium for their perceived dullness/distress (risk). Ranked within industry to compare like-for-like capital structures.",
+        "decorrelation_rationale": "No returns/volume/price-change term at all; signal is a slow quarterly fundamental ratio ranked cross-sectionally, so PnL is driven by revaluation of cheap cash-generators rather than 1-day reversal x volume shocks the pool already captures.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "INDUSTRY",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "5-15%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_backfill(ebit, 250) / (enterprise_value + 1), subindustry)",
+        "hypothesis": "Acquirer's-multiple earnings yield (EBIT/EV, Greenblatt's 'Magic Formula' cheapness leg). EBIT/EV is capital-structure-neutral and the cleanest pre-tax earnings-to-price proxy; high values flag firms cheap on operating earnings. Subindustry ranking isolates the cheapest peers, where the value premium is strongest and most behaviorally driven.",
+        "decorrelation_rationale": "Pure fundamental earnings-yield rank, slow-moving and built only from EBIT and enterprise value; shares zero inputs with the reversal x volume family and trades on a months-long horizon, the opposite of 1-day mean reversion.",
+        "risk_premium": "risk_compensation",
+        "settings": {
+          "decay": 16,
+          "neutralization": "SUBINDUSTRY",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "5-15%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank((ts_backfill(cashflow_op, 250) - ts_backfill(capex, 250)) / (enterprise_value + 1), industry)",
+        "hypothesis": "Free-cash-flow (owner-earnings) yield: CFO minus capex over EV. This rewards firms that convert operations into distributable cash AFTER reinvestment, penalising capex-heavy 'value traps'. High FCF-yield firms are systematically under-priced because the market over-weights headline growth and under-weights actual free cash (behavioral), while also compensating for the lower-multiple value-risk exposure.",
+        "decorrelation_rationale": "Combines two fundamental flows (CFO, capex) deflated by EV; no price/volume term, slow quarterly cadence. Mechanism is FCF mispricing, structurally uncorrelated with the pool's price-volume reversal signals.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "INDUSTRY",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "5-15%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank((ts_backfill(revenue, 250) - ts_backfill(cogs, 250)) / ts_backfill(assets, 250), subindustry)",
+        "hypothesis": "Novy-Marx gross profitability: gross profit (revenue - COGS) scaled by total assets. Gross profit is the cleanest measure of true economic productivity (least polluted by accounting/management discretion). High-gross-profitability firms persistently outperform; the premium survives controlling for value, because investors anchor on bottom-line earnings and ignore the more predictive top-of-funnel profitability (behavioral). It is the 'quality' complement that, combined with a value tilt, captures the quality-at-a-cheap-price premium.",
+        "decorrelation_rationale": "Profitability ratio of fundamental stock/flow fields with NO price or market-cap term at all (asset-deflated, not price-deflated) and no returns/volume input, so it cannot mechanically overlap with the reversal x volume pool; it is also a profitability axis distinct from the other candidates' yield axis, adding intra-family diversification.",
+        "risk_premium": "behavioral_bias",
+        "settings": {
+          "decay": 12,
+          "neutralization": "SUBINDUSTRY",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "3-12%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(ts_backfill(income, 250) / cap, industry) + group_zscore(ts_backfill(equity, 250) / cap, industry) + group_zscore(ts_backfill(sales, 250) / cap, industry)",
+        "hypothesis": "Composite multi-yield value score: earnings yield (E/P) + book yield (B/P) + sales yield (S/P), each z-scored within industry then summed. Blending three independent cheapness lenses reduces single-ratio noise and accounting idiosyncrasies, producing a robust 'how cheap is this stock vs its industry on every fundamental anchor' score. Captures the broad Fama-French HML value premium (risk compensation) plus the LSV extrapolation error (behavioral).",
+        "decorrelation_rationale": "An additive z-score blend of three slow fundamental yields ranked within industry; market cap appears only as a static price-level deflator (never returns/volume/price-change), so there is no shared dynamic with the pool's 1-day-reversal x volume-shock interaction. Additive blend also lowers interaction-driven turnover.",
+        "risk_premium": "risk_compensation",
+        "settings": {
+          "decay": 12,
+          "neutralization": "INDUSTRY",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "5-15%",
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(ts_backfill(retained_earnings, 250) / (ts_backfill(assets, 250) + 1), sector)",
+        "hypothesis": "Retained-earnings-to-assets is a balance-sheet maturity/quality-value proxy (a component of Altman's Z-score and a known cross-sectional return predictor). Firms with high accumulated retained earnings relative to assets are self-funding, less distress-prone, and historically under-priced relative to flashier asset-heavy or debt-funded peers. Ranked within the broad sector to keep coverage high while still neutralising the most obvious industry composition. Captures distress-risk compensation plus the market's under-pricing of financially self-sufficient firms.",
+        "decorrelation_rationale": "A pure balance-sheet stock ratio (retained earnings / assets), no price, market-cap, returns, or volume input whatsoever, and ranked within sector; this is a structurally different fundamental axis (capital accumulation / financial-health value) from both the pool and the other candidates, maximising diversification.",
+        "risk_premium": "risk_compensation",
+        "settings": {
+          "decay": 16,
+          "neutralization": "SECTOR",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "expected_turnover_band": "3-10%",
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "analyst_revision",
+    "economic_thesis": "Sell-side analyst earnings/price-target revisions exhibit a slow, persistent drift because the market underreacts to fresh estimate news (anchoring + gradual information diffusion across investor clienteles): once analysts start raising FY1 estimates, they tend to keep raising for weeks, and prices catch up with a lag \u2014 a textbook post-revision/earnings drift behavioral underreaction. Symmetrically, high cross-analyst estimate DISPERSION (disagreement) signals binding short-sale constraints and divergence of opinion (Miller 1977), so high-dispersion names are systematically overpriced and earn lower forward returns \u2014 a risk/friction-compensation short. Both mechanisms are driven by analyst-estimate data (model17 / analyst4) and have NOTHING to do with close-to-close price reversal or volume shocks, so this family is economically orthogonal to the team's entire reversal\u00d7volume PV pool. Signals update weekly/monthly (estimate revisions, target-price changes), giving inherently low turnover \u2014 favorable for the fitness = sharpe*sqrt(|ret|/turnover) constraint. Industry/subindustry neutralization is essential because revision intensity is highly sector-clustered (whole sectors get upgraded together).",
+    "candidates": [
+      {
+        "expression": "rank(ts_mean(net_analyst_earnings_revision_pct_coverage, 5)) + rank(ts_mean(mdl17_est_z_earningsrevision, 5))",
+        "hypothesis": "Revision-momentum drift, dual-confirmed: go long names where (a) net % of covering analysts are RAISING minus lowering FY1 estimates and (b) the mean estimate level itself is rising (price-scaled). Additive blend (not product) so either confirming leg contributes \u2014 captures the underreaction drift without requiring both to be extreme. 5-day smoothing damps the weekly estimate-update jitter.",
+        "decorrelation_rationale": "Uses only analyst-estimate fields (net revision breadth + mean-estimate change); contains no returns, close, or volume term, so it cannot correlate with the rank(-returns)*rank(volume) reversal family.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "8-20%",
+        "settings": {
+          "decay": 10,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "-rank(ts_zscore(stddev_eps_estimate_next_year, 66))",
+        "hypothesis": "Dispersion-overpricing short (Miller 1977 divergence-of-opinion under short-sale constraints): rank stocks by how elevated their cross-analyst EPS-estimate dispersion is relative to its own recent 66-day (one quarter) history, then SHORT the high-disagreement names and go long the low-disagreement names. The ts_zscore self-normalizes each stock so the signal is about a stock's own disagreement regime, not its absolute analyst count.",
+        "decorrelation_rationale": "Built purely from analyst EPS-estimate standard deviation; orthogonal in mechanism (disagreement risk premium) and in inputs (no price/volume) to the reversal\u00d7volume pool.",
+        "risk_premium": "market_friction",
+        "expected_turnover_band": "10-22%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean(mdl17_est_z_netearningsrevision, 5) / (ts_mean(stddev_eps_estimate_next_year, 5) + 1))",
+        "hypothesis": "Conviction-weighted revision drift: scale the net-earnings-revision breadth signal by the inverse of estimate dispersion, so a revision wave that analysts AGREE on (low dispersion) gets stronger conviction than the same breadth amid high disagreement. Combines the underreaction-drift long with the disagreement discount in a single information-quality-weighted factor (+1 in denominator stabilizes near-zero dispersion).",
+        "decorrelation_rationale": "Combines two analyst-estimate fields (net revision / dispersion); shares no field and no economic driver with reversal or volume-participation signals.",
+        "risk_premium": "information_asymmetry",
+        "expected_turnover_band": "10-22%",
+        "settings": {
+          "decay": 10,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean(net_pct_price_target_change_recent_period, 10))",
+        "hypothesis": "Price-target revision momentum: analysts revise target prices in sticky, autocorrelated waves; net % of target increases minus decreases predicts continued drift as the market digests the upgraded valuations. A separate analyst signal from earnings-estimate revisions (target prices reflect valuation/multiple views, not just EPS), giving a second, lowly-intra-family-correlated revision leg. 10-day smoothing for stability.",
+        "decorrelation_rationale": "Driven by analyst price-TARGET changes, a valuation-opinion field with no return/volume content; distinct even from the EPS-revision candidates and fully orthogonal to the PV pool.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "8-18%",
+        "settings": {
+          "decay": 10,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "rank(ts_mean(net_analyst_earnings_revision_pct_coverage, 5)) - rank(ts_mean(stddev_eps_estimate_next_year, 22))",
+        "hypothesis": "Long good-news / short-disagreement spread: long the cross-section on positive net earnings-revision breadth while simultaneously shorting high-dispersion names, combining the underreaction-drift premium and the divergence-of-opinion overpricing premium into one dollar-neutral long-short. The two legs are economically additive and tend to be independently profitable, which can lift Sharpe while keeping turnover low (both inputs are slow).",
+        "decorrelation_rationale": "A spread of two analyst-estimate ranks (revision breadth minus dispersion); no overlap with the reversal\u00d7volume mechanism and a different intra-family structure (difference vs the product/quotient candidates) to stay decorrelated from the rest of this batch.",
+        "risk_premium": "behavioral_bias",
+        "expected_turnover_band": "10-20%",
+        "settings": {
+          "decay": 12,
+          "neutralization": "subindustry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      },
+      {
+        "expression": "trade_when(num_analysts_earnings_estimate > 3, rank(ts_mean(one_month_change_mean_earnings_estimate_scaled_price, 5)), -1)",
+        "hypothesis": "Coverage-gated estimate-change drift: trade the one-month change in consensus next-year EPS estimate (price-scaled) as a momentum signal, but ONLY for names with meaningful analyst coverage (>3 analysts), where revisions are informative; for thinly-covered names the position is closed (-1). This filters out noisy single-analyst revisions that drive false signals, sharpening the drift edge and reducing turnover from churn in low-coverage stocks.",
+        "decorrelation_rationale": "Signal is a consensus-estimate change conditioned on analyst-coverage count via trade_when; entirely analyst-estimate-driven with a conditional operator, structurally and economically unrelated to reversal\u00d7volume.",
+        "risk_premium": "information_asymmetry",
+        "expected_turnover_band": "10-22%",
+        "settings": {
+          "decay": 8,
+          "neutralization": "industry",
+          "truncation": 0.05,
+          "universe": "TOP3000"
+        },
+        "locally_validated": true
+      }
+    ]
+  }
+]

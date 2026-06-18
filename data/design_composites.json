@@ -1,0 +1,352 @@
+[
+  {
+    "theme": "value_quality_megacomposite",
+    "candidates": [
+      {
+        "expression": "group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(cashflow_op/assets,250),industry)+group_zscore(ts_backfill((ebitda-capex)/assets,250),industry)",
+        "rationale": "Pure-fundamental 10-leg backbone: 5 EV/earnings-yield value legs (ebit/EV, ebitda/EV, cfo/EV, FCF/cap, earnings yield eps/close) plus 5 quality legs (ROA on ebit & ebitda, ROE ebit/equity, cash-return cfo/assets, FCF-on-assets). Every raw ratio wrapped in ts_backfill(250) to forward-fill the ~50% stale fundamental coverage -> kills CONCENTRATED_WEIGHT and lifts breadth. Each leg group_zscore'd by industry so no single ratio or outlier dominates the sum. Breadth across 10 standardized fundamental legs is what lifts each leg's ~0.3-0.5 Sharpe past 1.25. Zero price/volume content -> structurally orthogonal to a short-term-reversal x volume pool (target corr well under 0.5). All fields verified present in fundamental6 on live API (ebit, ebitda, cashflow_op, eps, capex, assets, equity, enterprise_value); cap is the platform market-cap field.",
+        "num_legs": 10,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),industry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),industry)",
+        "rationale": "13-leg multi-family composite mixing value+quality with PEAD and analyst families for maximum orthogonal breadth. 8 fundamental legs (5 value EV-yields + 3 quality ROA/ROE) anchor it; 2 PEAD legs normalize announcement_effect by the stock's own typical move (announcement_effect_3 & _7 / absolute_average_announcement_percent_move) so it is a surprise-magnitude signal not a return; 3 analyst legs (net earnings-revision z, price-target-change, NEGATIVE estimate dispersion stddev_eps_estimate_next_year so low-uncertainty names score higher). Each leg ts_backfill(250)+group_zscore(industry). Mixing slow-fundamental, event-driven PEAD, and analyst-revision families maximizes breadth while keeping every leg free of recent-return/volume content -> stays low-corr to the reversal x volume pool. Fields verified: announcement_effect_3/_7 & absolute_average_announcement_percent_move in earnings4; mdl17_est_z_netearningsrevision, net_pct_price_target_change_recent_period, stddev_eps_estimate_next_year in model17.",
+        "num_legs": 13,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(cashflow_op/assets,250),industry)+group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),industry),industry)",
+        "rationale": "Widest 15-leg mega-composite spanning all four orthogonal families, with the whole sum re-wrapped in an outer group_zscore(industry) for a clean industry-neutral final score. Legs: 9 fundamental value+quality (EV-yields + ROA/ROE/cash-return), 1 PEAD (announcement_effect_3 / typical move), 4 analyst (net earnings-revision z, net target z mdl17_est_z_nettarget_pct, revision-coverage breadth, NEGATIVE estimate dispersion), and 1 options skew (implied_volatility_put_30 - implied_volatility_call_30 -> downside-fear premium, fundamentally distinct from price reversal). Maximum family diversity drives breadth toward Sharpe 1.25 while the options/analyst/PEAD legs add orthogonality. All ts_backfill(250)+per-leg group_zscore; no return/volume leg anywhere. Fields verified: implied_volatility_put_30 & implied_volatility_call_30 in option8; mdl17_est_z_nettarget_pct & net_analyst_earnings_revision_pct_coverage in model17.",
+        "num_legs": 15,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(winsorize(ts_backfill(ebit/enterprise_value,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(ebitda/enterprise_value,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(cashflow_op/enterprise_value,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill((cashflow_op-capex)/cap,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(eps/close,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(cash/cap,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(ebit/assets,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(ebitda/assets,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(ebit/equity,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(cashflow_op/assets,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill((ebitda-capex)/assets,250),std=4),subindustry)+group_zscore(winsorize(ts_backfill(-cogs/assets,250),std=4),subindustry)",
+        "rationale": "Robust 12-leg PURE-fundamental composite (no analyst/options/PEAD) for a clean, defensible value+quality factor with the tightest neutralization. Double-standardized: winsorize(std=4) clips fundamental-ratio outliers BEFORE group_zscore so accounting blow-ups (tiny denominators) cannot dominate, then group_zscore by SUBINDUSTRY for the strictest sector-neutrality. Legs: 6 value (4 EV-yields, earnings yield eps/close, cash/cap balance-sheet strength) + 6 quality (ROA ebit & ebitda, ROE, cash-return cfo/assets, FCF-on-assets, plus a gross-efficiency proxy -cogs/assets where lower COGS intensity is better). Pure-fundamental => maximally orthogonal to any reversal x volume signal and the most economically interpretable for submission. winsorize+subindustry combo is the strongest defense against CONCENTRATED_WEIGHT. All fields in fundamental6.",
+        "num_legs": 12,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/enterprise_value,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(cashflow_op/assets,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),industry)",
+        "rationale": "11-leg value+quality+revisions composite tuned for the DENSER TOP1000 universe, where liquid large-caps have far better fundamental coverage so the ts_backfill(250) cross-section is nearly full -> the punchiest path to crossing Sharpe 1.25 with the cleanest CONCENTRATED_WEIGHT behavior. 9 fundamental legs (5 EV-yields incl FCF/EV, 4 quality ROA/ROE/cash-return) plus 2 analyst-revision legs (net earnings-revision z + price-target-change) that add orthogonal, non-price information. Run this on TOP1000 as the coverage-maximized variant of candidate 1; if Sharpe is strong, also test TOP3000 for breadth. No return/volume leg -> low corr to reversal pool. All fields verified on live API.",
+        "num_legs": 11,
+        "settings": {
+          "universe": "TOP1000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  },
+  {
+    "theme": "cross_family_kitchen_sink",
+    "candidates": [
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),industry),industry)",
+        "rationale": "Balanced 12-leg cross-family composite spanning all four target families: value/yield (ebit/EV, cashflow_op/EV, ebitda/EV, eps/close, FCF/cap), quality (ebit/assets), PEAD (announcement_effect_3 and _7 normalized by typical absolute move so the surprise is move-adjusted), analyst (model17 earnings-revision z, negated EPS-estimate dispersion as a quality/confidence proxy, target-price z), and options (30d put-minus-call IV skew). Every raw field is ts_backfill(...,250) to forward-fill the ~50% stale non-PV coverage (fixes CONCENTRATED_WEIGHT and lifts breadth), each leg is group_zscore'd by industry so no single leg or outlier dominates, and the whole sum is re-z-scored by industry to keep the book industry-neutral and unit-scaled. No leg uses recent return or volume, so it stays orthogonal to the short-term-reversal x volume pool; the 12 weakly-correlated slow signals combine for breadth-driven Sharpe well above any single ~0.3-0.5 ratio.",
+        "num_legs": 12,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),subindustry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry)+group_zscore(ts_backfill(eps/close,250),subindustry)+group_zscore(ts_backfill(ebit/assets,250),subindustry)+group_zscore(ts_backfill(ebitda/assets,250),subindustry)+group_zscore(ts_backfill(ebit/equity,250),subindustry)+group_zscore(ts_backfill(announcement_effect_2/abs_avg_pct_move_announcements_12,250),subindustry)+group_zscore(ts_backfill(announcement_effect_8/abs_avg_pct_move_announcements_12,250),subindustry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),subindustry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),subindustry)",
+        "rationale": "Widest 14-leg version, subindustry-neutralized for finer group control, summed without an outer wrap so each standardized leg contributes equal raw weight. Value+quality is deepened with three EV-yield legs plus three return-on-capital legs (ebit/assets, ebitda/assets, ebit/equity). PEAD uses announcement_effect_2 and _8 scaled by the 12-month average absolute announcement move (a cleaner per-name normalizer than the all-history average). Analyst breadth is increased with raw revision-pct-coverage, recent target-price change, negated dispersion, and the model17 recommendation-change z. Options leg switches to IV/HV richness (implied_volatility_mean_30 over historical_volatility_20), an orthogonal options dimension to skew. ts_backfill(...,250) on every field densifies coverage; group_zscore per leg caps outliers. Pure fundamentals/analyst/options means near-zero loading on price-reversal-x-volume.",
+        "num_legs": 14,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(winsorize(ts_backfill(ebit/enterprise_value,250),std=4),industry)+group_zscore(winsorize(ts_backfill(cashflow_op/enterprise_value,250),std=4),industry)+group_zscore(winsorize(ts_backfill((cashflow_op-capex)/cap,250),std=4),industry)+group_zscore(winsorize(ts_backfill(eps/close,250),std=4),industry)+group_zscore(winsorize(ts_backfill(ebit/assets,250),std=4),industry)+group_zscore(winsorize(ts_backfill(ebitda/assets,250),std=4),industry)+group_zscore(winsorize(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),std=4),industry)+group_zscore(winsorize(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),std=4),industry)+group_zscore(winsorize(ts_backfill(mdl17_est_z_netearningsrevision,250),std=4),industry)+group_zscore(winsorize(ts_backfill(mdl17_est_z_nettarget_pct,250),std=4),industry)+group_zscore(winsorize(ts_backfill(mdl17_est_z_netrec_pct,250),std=4),industry)+group_zscore(winsorize(-ts_backfill(stddev_eps_estimate_next_year,250),std=4),industry)+group_zscore(winsorize(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),std=4),industry)",
+        "rationale": "Double-defense 13-leg composite that adds winsorize(...,std=4) INSIDE each leg before the group_zscore so fat fundamental/options tails are clipped at 4 sigma prior to standardization, then z-scored by industry. This is the most robust against CONCENTRATED_WEIGHT and outlier-driven turnover spikes. Family mix: five value/FCF legs, two ROA/ROC quality legs, two move-adjusted PEAD legs, three analyst legs (earnings-revision z, target z, recommendation z) plus negated dispersion, and the put-call IV skew options leg. Each raw field is ts_backfill(...,250)-densified. The winsorize+zscore pipeline keeps every leg bounded and orthogonal; no momentum or volume term touches the reversal-x-volume pool. Decay tuned slightly higher for the slow value/analyst core to keep turnover inside the 15-35% band.",
+        "num_legs": 13,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_8/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),industry),industry)",
+        "rationale": "Maximum-breadth 15-leg version weighted toward the two slowest, highest-coverage families (value/quality and PEAD) since those carry the cleanest Sharpe with the lowest reversal correlation. Eight value/quality legs (five EV/yield + three return-on-capital) plus a full four-leg PEAD block (announcement_effect_2/3/7/8 all normalized by typical absolute move, capturing the post-earnings drift across multiple horizons) plus three analyst legs (earnings-revision z, target z, negated dispersion). Deliberately drops options here to keep coverage maximal and the cross-section densest, maximizing breadth. Every field ts_backfill(...,250), per-leg industry zscore, outer industry zscore for clean neutral scaling. With 15 weakly-correlated slow legs the diversification ratio is highest, pushing composite Sharpe well past any single leg while staying orthogonal to short-term reversal x volume.",
+        "num_legs": 15,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),subindustry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry)+group_zscore(ts_backfill(eps/close,250),subindustry)+group_zscore(ts_backfill(ebit/assets,250),subindustry)+group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),subindustry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),subindustry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),subindustry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),subindustry)+group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),subindustry),subindustry)",
+        "rationale": "Equal-family-weighted 14-leg composite designed for maximum cross-family orthogonality: a tight, near-balanced allocation across value (4 EV/yield + ebit/close-style eps yield), quality (ebit/assets), PEAD (two move-adjusted announcement effects), analyst (revision-pct-coverage, model17 revision z, negated dispersion, target z, recommendation z), and TWO distinct options dimensions (put-call IV skew AND IV/HV richness) so the options family contributes both directional-fear and volatility-premium information. Subindustry neutralization with an outer subindustry zscore gives the finest-grained group control and the cleanest scaling. ts_backfill(...,250) densifies every non-PV field to beat CONCENTRATED_WEIGHT. Because the legs are spread evenly across families rather than concentrated, the pairwise leg correlations are minimized, giving the best diversification-driven Sharpe lift and the lowest possible loading on the reversal-x-volume pool.",
+        "num_legs": 14,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "theme": "analyst_pead_composite",
+    "candidates": [
+      {
+        "expression": "group_zscore(winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),industry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(announcement_effect_2/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_3/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_7/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_8/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill((implied_volatility_put_30-implied_volatility_call_30),250),industry),std=4),industry)",
+        "rationale": "Kitchen-sink 13-leg composite mixing 6 analyst legs (earnings revision z + revision coverage + net target pct + price-target change + net rec + negative EPS-estimate dispersion), 4 PEAD legs (announcement_effect_2/3/7/8 each normalized by the stock's typical abs announcement move so the surprise is scaled, not raw), 2 value legs (ebit/EV, cashflow_op/EV) and 1 options skew leg (put-call 30d IV). Every raw field is ts_backfill(.,250) to forward-fill the ~42-50% coverage model17/analyst fields, then each leg is group_zscore'd by industry so no leg dominates; the whole sum is winsorized at 4 std and re-zscored by industry. Breadth of 13 orthogonal estimate/event/value legs lifts Sharpe past the ~0.3-0.5 of any single ratio, and because not a single leg is a recent-return or volume signal it stays low-correlation to a short-term-reversal x volume pool. Backfill+densify-style coverage fix is what defeats CONCENTRATED_WEIGHT.",
+        "num_legs": 13,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),subindustry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),subindustry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),subindustry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),subindustry)+group_zscore(ts_backfill(mdl17_score_coverage,250),subindustry)+group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),subindustry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),subindustry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry)+group_zscore(ts_backfill(eps/close,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_skew_30,250),subindustry),std=4),subindustry)",
+        "rationale": "Analyst/PEAD-heavy 12-leg variant neutralized at SUBINDUSTRY for finer cross-sectional control. 7 analyst legs (earnings-revision z, revision coverage, net target, net rec, raw price-target change, negative dispersion, and model17 coverage/score as a breadth weight), 2 PEAD legs scaled by absolute_average_announcement_percent_move, 2 value legs that differ from C1 (ebitda/EV and earnings yield eps/close), and 1 options leg using implied_volatility_mean_skew_30 (single high-coverage field, 0.95). Using mdl17_score_coverage and the skew field instead of the put-call diff diversifies the options/quality exposure away from C1. ts_backfill(250) on all fields fixes the ~42% coverage of the model17 family; subindustry zscore per leg + winsorize(std=4) + final subindustry zscore controls outliers and concentration. Pure estimate/event/value, no price-return or volume term, so reversal-orthogonal.",
+        "num_legs": 12,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),industry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(announcement_effect_2/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_3/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_8/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill((implied_volatility_put_30-implied_volatility_call_30),250),industry),std=4),industry)",
+        "rationale": "Quality-tilted 14-leg composite: the deepest book here. 5 analyst legs (earnings-revision z, revision coverage, net target, net rec, negative dispersion), 3 PEAD legs (announcement_effect_2/3/8 over typical move), 4 quality/profitability legs (ebit/assets ROA, ebitda/assets, ebit/equity ROE, ebit/EV), 1 free-cash-flow yield leg ((cashflow_op-capex)/cap using pv1 cap which has full 1.0 coverage), and 1 options put-call skew leg. Maximal breadth (14 legs) is the strongest lever to push Sharpe over 1.25 while keeping each leg orthogonal. Quality ratios are slow-moving so decay 10 and truncation 0.05 keep turnover in the 15-35% band. All low-coverage analyst fields ts_backfill(250); winsorize(std=4) + double industry zscore defeats CONCENTRATED_WEIGHT. No momentum/volume leg means low correlation to the reversal x volume pool.",
+        "num_legs": 14,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(ts_backfill(net_pct_price_target_change_recent_period,250),industry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),industry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(num_analysts_earnings_estimate,250),industry)+group_zscore(ts_backfill(announcement_effect_2/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_3/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_7/abs_avg_pct_move_announcements_12,250),industry)+group_zscore(ts_backfill(announcement_effect_8/abs_avg_pct_move_announcements_12,250),industry),std=4),industry)",
+        "rationale": "Pure event/estimate 11-leg composite with ZERO value or quality ratios, designed for maximal orthogonality to price (and therefore minimal correlation to any reversal x volume pool). 7 analyst legs (earnings-revision z, revision coverage, net target, raw price-target change, net rec, negative dispersion, and num_analysts as a coverage/breadth weight) plus all 4 PEAD announcement_effect legs scaled by typical move. Because nothing here is derived from price level or returns, this is the cleanest test of the analyst+PEAD thesis and the safest on the correlation gate. ts_backfill(250) is essential given model17 fields sit near 42% coverage; the 0.97-coverage earnings4 PEAD legs supply the dense backbone so the cross-section stays full. Run on TOP3000 first; if breadth on TOP3000 is thin, TOP1000 raises per-name analyst coverage and can lift sub-universe Sharpe.",
+        "num_legs": 11,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),subindustry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),subindustry)+group_zscore(ts_backfill(mdl17_est_z_netrec_pct,250),subindustry)+group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),subindustry)+group_zscore(ts_backfill(announcement_effect_2/abs_avg_pct_move_announcements_12,250),subindustry)+group_zscore(ts_backfill(announcement_effect_3/abs_avg_pct_move_announcements_12,250),subindustry)+group_zscore(ts_backfill(announcement_effect_7/abs_avg_pct_move_announcements_12,250),subindustry)+group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),subindustry)+group_zscore(ts_backfill(ebitda/assets,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),subindustry)+group_zscore(ts_backfill((implied_volatility_put_30-implied_volatility_call_30),250),subindustry),std=4),subindustry)",
+        "rationale": "Balanced 13-leg composite spanning all five families for orthogonality and breadth, neutralized at subindustry. 4 analyst legs (earnings-revision z, revision coverage, net target, net rec) + 1 negative-dispersion leg, 3 PEAD legs (announcement_effect_2/3/7 over typical move), 2 value legs (ebit/EV, cashflow_op/EV), 1 quality leg (ebitda/assets), and 2 distinct options legs: an IV-rich-vs-realized leg (implied_volatility_mean_30/historical_volatility_20) plus the put-call skew leg. The two options legs add a genuinely independent risk-premium family that further diversifies away from both price-reversal and the fundamental legs. ts_backfill(250) on the model17 analyst fields, group_zscore per leg by subindustry, winsorize(std=4), final subindustry zscore. Slow value/quality legs justify decay 8-12; truncation 0.05 holds the tail. No price-return or volume leg -> reversal-orthogonal.",
+        "num_legs": 13,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  },
+  {
+    "theme": "options_value_composite",
+    "candidates": [
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry)+group_zscore(ts_backfill(ebit/assets,250),industry)+group_zscore(ts_backfill(ebitda/assets,250),industry)+group_zscore(ts_backfill(ebit/equity,250),industry)+group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),industry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),industry)+group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry),industry)",
+        "rationale": "Balanced flagship composite: 5 value (EV-yields + FCF), 3 quality (returns on assets/equity), 2 options-implied (put-call IV skew + IV/HV), 1 PEAD (announcement_effect_2 normalized by typical move), and 3 analyst (net revision, -dispersion, net target change) legs. Each raw field is ts_backfill(.,250) to forward-fill the ~50% stale non-PV coverage, then group_zscore by industry so no single leg dominates; the 14 standardized legs are summed and re-zscored. Breadth across 5 orthogonal families lifts Sharpe past the single-ratio 0.3-0.5 ceiling, the coverage fill kills CONCENTRATED_WEIGHT, and the absence of any return/volume leg keeps it orthogonal to the short-term-reversal x volume pool.",
+        "num_legs": 14,
+        "fields_confirmed_real": true,
+        "locally_validated": true,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        }
+      },
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_skew_30,250),subindustry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),subindustry)+group_zscore(-ts_delta(ts_backfill(pcr_oi_30,250),22),subindustry)+group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),subindustry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry)+group_zscore(ts_backfill(eps/close,250),subindustry)+group_zscore(ts_backfill((cashflow_op-capex)/cap,250),subindustry)+group_zscore(ts_backfill(ebit/assets,250),subindustry)+group_zscore(ts_backfill(ebitda/assets,250),subindustry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry),subindustry)",
+        "rationale": "Options-implied-heavy variant (4 of 12 legs are forward-looking option8 signals): put-call IV skew, IV mean skew, IV/HV richness, and a 22-day change in put-call OI ratio (sign-flipped so falling fear is bullish, capturing the pcr_oi-change idea from the theme). Backed by 5 value, 2 quality, 1 analyst leg. Standardized by subindustry for tighter peer comparison. The options legs are explicitly forward-looking and structurally orthogonal to realized-return reversal, so this should hold the lowest correlation to the reversal x volume pool while ts_backfill+subindustry-zscore keep coverage full and weights diffuse.",
+        "num_legs": 12,
+        "fields_confirmed_real": true,
+        "locally_validated": true,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        }
+      },
+      {
+        "expression": "group_zscore(winsorize(zscore(ts_backfill(ebit/enterprise_value,250)),std=4)+winsorize(zscore(ts_backfill(cashflow_op/enterprise_value,250)),std=4)+winsorize(zscore(ts_backfill(ebitda/enterprise_value,250)),std=4)+winsorize(zscore(ts_backfill(eps/close,250)),std=4)+winsorize(zscore(ts_backfill((cashflow_op-capex)/cap,250)),std=4)+winsorize(zscore(ts_backfill(ebit/assets,250)),std=4)+winsorize(zscore(ts_backfill(ebitda/assets,250)),std=4)+winsorize(zscore(ts_backfill(ebit/equity,250)),std=4)+winsorize(zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250)),std=4)+winsorize(zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250)),std=4)+winsorize(zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250)),std=4)+winsorize(zscore(ts_backfill(mdl17_est_z_netearningsrevision,250)),std=4)+winsorize(zscore(-ts_backfill(stddev_eps_estimate_next_year,250)),std=4),industry)",
+        "rationale": "Outlier-robust variant: each leg is cross-sectional zscore then winsorize at std=4 (instead of group_zscore per leg) so fat-tailed fundamental ratios cannot blow up the sum, then the 13-leg sum is group_zscored by industry. Mix is 5 value, 3 quality, 2 options, 1 PEAD (announcement_effect_7), 2 analyst (model17 earnings-revision z-score, -dispersion). Winsorize is the explicit defense against CONCENTRATED_WEIGHT from any single extreme name; combined with ts_backfill coverage this should give a cleaner, lower-turnover composite. No price/volume legs preserves reversal orthogonality.",
+        "num_legs": 13,
+        "fields_confirmed_real": true,
+        "locally_validated": true,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        }
+      },
+      {
+        "expression": "group_zscore(group_zscore(densify(ts_backfill(ebit/enterprise_value,250)),industry)+group_zscore(densify(ts_backfill(cashflow_op/enterprise_value,250)),industry)+group_zscore(densify(ts_backfill(ebitda/enterprise_value,250)),industry)+group_zscore(densify(ts_backfill(eps/close,250)),industry)+group_zscore(densify(ts_backfill((cashflow_op-capex)/cap,250)),industry)+group_zscore(densify(ts_backfill(ebit/assets,250)),industry)+group_zscore(densify(ts_backfill(ebitda/assets,250)),industry)+group_zscore(densify(ts_backfill(ebit/equity,250)),industry)+group_zscore(densify(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250)),industry)+group_zscore(densify(ts_backfill(implied_volatility_mean_skew_30,250)),industry)+group_zscore(densify(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250)),industry)+group_zscore(densify(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250)),industry)+group_zscore(densify(ts_backfill(net_analyst_earnings_revision_pct_coverage,250)),industry)+group_zscore(densify(-ts_backfill(stddev_eps_estimate_next_year,250)),industry)+group_zscore(densify(ts_backfill(mdl17_est_z_netrec_pct,250)),industry),industry)",
+        "rationale": "Maximal-breadth 15-leg composite with densify wrapped around every ts_backfilled field to force a full dense cross-section before standardizing, the most aggressive fix for CONCENTRATED_WEIGHT and the strongest breadth play (5 value, 3 quality, 3 options including IV mean skew, 1 PEAD, 3 analyst with net rec change). The densify+ts_backfill double coverage treatment is designed to push effective name count to the full TOP3000 so the Sharpe gains come from diversification rather than any concentrated bet, keeping it clear of both the weight gate and the reversal pool.",
+        "num_legs": 15,
+        "fields_confirmed_real": true,
+        "locally_validated": true,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        }
+      },
+      {
+        "expression": "group_zscore(group_zscore(ts_backfill(implied_volatility_put_30-implied_volatility_call_30,250),industry)+group_zscore(ts_backfill(implied_volatility_mean_skew_30,250),industry)+group_zscore(ts_backfill(implied_volatility_mean_30/historical_volatility_20,250),industry)+group_zscore(-ts_delta(ts_backfill(pcr_oi_30,250),22),industry)+group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),industry)+group_zscore(ts_backfill(ebit/enterprise_value,250),industry)+group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry)+group_zscore(ts_backfill(ebitda/enterprise_value,250),industry)+group_zscore(ts_backfill(eps/close,250),industry)+group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),industry)+group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry)+group_zscore(-ts_backfill(stddev_eps_estimate_next_year,250),industry),industry)",
+        "rationale": "Forward-looking-tilted composite tuned for TOP1000 (denser option8 coverage in the large-cap universe): 4 options legs (skew, IV mean skew, IV/HV, 22d pcr_oi change), 2 PEAD legs (announcement_effect_2 and _7 normalized by typical move), 4 value, 2 analyst, 1 dispersion. Concentrating on the most option-covered names via TOP1000 lets the forward-looking signals carry more weight while still ts_backfilling to fill gaps. Heaviest in the options + PEAD families that have the lowest mechanical overlap with short-term reversal, so this is the best-positioned candidate for the <0.5 correlation constraint even if its raw Sharpe is slightly lower than the value-heavy flagship.",
+        "num_legs": 13,
+        "fields_confirmed_real": true,
+        "locally_validated": true,
+        "settings": {
+          "universe": "TOP1000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        }
+      }
+    ]
+  },
+  {
+    "theme": "quality_defensive_composite",
+    "candidates": [
+      {
+        "expression": "group_zscore( winsorize(group_zscore(ts_backfill(ebit/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry),std=4) +winsorize(group_zscore(ts_backfill(eps/close,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebit/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebit/equity,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cash+assets-debt)/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(-cogs/assets,250),industry),std=4) ,industry)",
+        "rationale": "Pure value+quality+balance-sheet composite, 10 legs. Three EV-yield value legs (ebit/EV, cashflow_op/EV, ebitda/EV), one FCF-yield (cashflow_op-capex)/cap, one earnings-yield eps/close, three quality returns-on-capital (ebit/assets, ebitda/assets, ebit/equity), one net-liquidity/balance-sheet-strength leg ((cash+assets-debt)/assets), and a low-cost-of-goods efficiency leg (-cogs/assets). Every raw field wrapped in ts_backfill(...,250) to forward-fill the ~50% sparse fundamental coverage so the cross-section is dense, then group_zscore by industry + winsorize std=4 per leg so no single leg/outlier dominates (kills CONCENTRATED_WEIGHT). Outer group_zscore re-standardizes the sum. Zero price/volume/return legs, so orthogonal to short-term-reversal x volume. Slow fundamentals -> low turnover; decay 8 / truncation 0.05 chosen for the slow value tilt.",
+        "num_legs": 10,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore( winsorize(group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebit/assets,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebit/equity,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-ebit)/assets,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-capex)/assets,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(announcement_effect_7/absolute_average_announcement_percent_move,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),subindustry),std=4) ,subindustry)",
+        "rationale": "Quality + low-accrual + earnings-stability + PEAD + analyst composite, 11 legs, subindustry-neutral for finer peer-grouping. Value/quality anchor: ebit/EV, ebitda/EV, ebit/assets, ebit/equity. Low-accrual / cash-earnings-quality: (cashflow_op-ebit)/assets (cash earnings vs accrual earnings; high=low accruals) and FCF/assets (cashflow_op-capex)/assets. PEAD drift normalized by each name's typical move: announcement_effect_2/abs_avg_move and announcement_effect_7/abs_avg_move. Earnings stability/analyst: net_analyst_earnings_revision_pct_coverage (upgrades), -stddev_eps_estimate_next_year (low forecast dispersion = stable, sign flipped), mdl17_est_z_netearningsrevision (z-scored revision breadth). All ts_backfill(250) for coverage; per-leg winsorize+group_zscore; outer group_zscore. earnings4 PEAD and model17 revision legs are slow/event-driven, not price-reversal, so orthogonal to reversal x volume. Mixed families lift breadth/Sharpe.",
+        "num_legs": 11,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore( winsorize(group_zscore(ts_backfill(ebit/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebit/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-ebit)/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(announcement_effect_3/absolute_average_announcement_percent_move,250),industry),std=4) +winsorize(group_zscore(ts_backfill(announcement_effect_8/abs_avg_pct_move_announcements_12,250),industry),std=4) +winsorize(group_zscore(ts_backfill(mdl17_est_z_netearningsrevision,250),industry),std=4) +winsorize(group_zscore(ts_backfill(mdl17_est_z_nettarget_pct,250),industry),std=4) +winsorize(group_zscore(ts_backfill(-(implied_volatility_put_30-implied_volatility_call_30),250),industry),std=4) +winsorize(group_zscore(ts_backfill(-implied_volatility_mean_30/historical_volatility_20,250),industry),std=4) ,industry)",
+        "rationale": "Five-family orthogonal composite, 11 legs: value (ebit/EV, cashflow_op/EV), quality (ebit/assets, ebitda/assets), low-accrual ((cashflow_op-ebit)/assets), PEAD (announcement_effect_3 and _8 each scaled by the name's typical announcement move), analyst-revision (mdl17_est_z_netearningsrevision, mdl17_est_z_nettarget_pct), and two defensive OPTIONS legs: -(iv_put_30 - iv_call_30) so low put-skew/low crash-fear scores high (defensive), and -iv_mean_30/historical_volatility_20 so cheap-implied-vol stable names score high. Maximally diversified across families for breadth -> higher Sharpe while each leg stays orthogonal to short-term reversal x volume (no return/volume inputs). ts_backfill(250) on every field for coverage; per-leg winsorize std=4 + industry group_zscore; outer group_zscore. option8 fields are slow IV-surface, not price reversal.",
+        "num_legs": 11,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 6,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore( winsorize(group_zscore(ts_backfill(ebit/enterprise_value,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(cashflow_op/enterprise_value,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/enterprise_value,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(eps/close,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-capex)/cap,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebit/assets,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(ebit/equity,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-ebit)/assets,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(announcement_effect_2/absolute_average_announcement_percent_move,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(net_analyst_earnings_revision_pct_coverage,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(-stddev_eps_estimate_next_year,250),subindustry),std=4) +winsorize(group_zscore(ts_backfill(-(implied_volatility_put_30-implied_volatility_call_30),250),subindustry),std=4) ,subindustry)",
+        "rationale": "Broadest 12-leg kitchen-sink composite spanning all five orthogonal families, subindustry-neutral. Value (4): ebit/EV, cashflow_op/EV, ebitda/EV, eps/close. FCF (1): (cashflow_op-capex)/cap. Quality (2): ebit/assets, ebit/equity. Low-accrual (1): (cashflow_op-ebit)/assets. PEAD (1): announcement_effect_2/abs_avg_move. Analyst stability (2): net_analyst_earnings_revision_pct_coverage, -stddev_eps_estimate_next_year. Options defensive (1): -(iv_put_30-iv_call_30) low-skew tilt. Maximum breadth = highest expected Sharpe lift past 1.25; the 12 standardized legs average down idiosyncratic noise. ts_backfill(250) everywhere for coverage; per-leg winsorize std=4 + subindustry group_zscore so CONCENTRATED_WEIGHT is avoided; outer group_zscore. No price/volume/return inputs -> orthogonal to reversal x volume.",
+        "num_legs": 12,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 8,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore( winsorize(group_zscore(ts_backfill(ebit/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill(cashflow_op/enterprise_value,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-capex)/cap,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebit/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebitda/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(ebit/equity,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-ebit)/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill((cashflow_op-capex)/assets,250),industry),std=4) +winsorize(group_zscore(ts_backfill(-debt/equity,250),industry),std=4) ,industry)",
+        "rationale": "Pure fundamentals-only defensive anchor, 10 legs, no analyst/options/event data so coverage is the densest and turnover the lowest of the set (most robust fallback if the looser-coverage families drag IS). Value (4 EV/FCF yields), quality (3 returns-on-capital), low-accrual cash-quality ((cashflow_op-ebit)/assets), FCF/assets, and a low-leverage defensive leg (-debt/equity, low debt = defensive). All ts_backfill(250) + per-leg winsorize std=4 + industry group_zscore + outer group_zscore. Entirely orthogonal to short-term-reversal x volume (zero price/volume/return inputs). Slowest-moving of the candidates -> use higher decay (10) to keep turnover in the 15-35% band; truncation 0.05.",
+        "num_legs": 10,
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 10,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  }
+]

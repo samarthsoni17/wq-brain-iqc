@@ -1,0 +1,506 @@
+[
+  {
+    "family": "pead_earnings",
+    "economic_thesis": "Post-earnings-announcement drift on the earnings4 (ORATS option-implied earnings) dataset. earnings4 contains NO analyst-estimate surprise field; instead it exposes the realized earnings-day price reaction for the Nth-most-recent earnings event (`announcement_effect_2,3,7,8,9,10`), the stock's typical earnings-day move (`absolute_average_announcement_percent_move`, `abs_avg_pct_move_announcements_12`), and ORATS earnings-excluded historical/implied vols. The PEAD surprise proxy is therefore the SIGN and MAGNITUDE of the earnings-day jump itself: a stock that gapped up on its surprise keeps drifting up over the following weeks because the market underreacts to earnings information. Standardizing that jump by the stock's own habitual earnings-day move (an SUE/standardized-unexpected-earnings analog) and by earnings-excluded realized vol isolates the genuine information component. Crucially, the lowest exposed ordinal is event #2 (the most-recent SETTLED quarter, ~1 quarter back) \u2014 not the live close-to-close return \u2014 so the conditioning variable is a stale, discrete fundamental event decoupled from this week's price path. That is the structural reason these signals are orthogonal to a short-term-reversal x volume pool: they go long positive-surprise names regardless of whether those names are recent up- or down-movers, so the signal is not a disguised -returns x volume. Drift fades over a quarter, so an event-recency gate (days_from_last_change of the announcement field) and a multi-event fundamental-momentum composite (agreement across consecutive earnings effects) sharpen the persistent component. All neutralized at subindustry to strip sector beta. Suggested decay 12-16, truncation 0.05/0.03, expect low turnover (15-25%) since the driver only refreshes quarterly.",
+    "candidates": [
+      {
+        "expression": "group_rank(announcement_effect_2 / (absolute_average_announcement_percent_move + 1), subindustry)",
+        "hypothesis": "Standardized-unexpected-earnings PEAD: the most-recent settled earnings-day jump (announcement_effect_2) scaled by the stock's typical earnings-day move size gives a per-name surprise z-analog. Long big positive surprises, short big negative ones; underreaction makes them drift in the surprise direction for weeks. Subindustry group_rank ranks the surprise within peers.",
+        "decorrelation_rationale": "The conditioning variable is a discrete earnings event from ~1 quarter back (event #2 is the most-recent SETTLED ordinal; #1 is not exposed), not this week's close-to-close return. A high signal value means 'beat last quarter', which is independent of whether the stock is a recent up- or down-mover, so it cannot be a -returns proxy. Normalizing by the habitual move removes the volatility-x-direction channel that made the iter-1 candle/VWAP signals collapse onto reversal.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(announcement_effect_2 / (abs_avg_pct_move_announcements_12 + 1), subindustry) + group_rank(announcement_effect_3 / (abs_avg_pct_move_announcements_12 + 1), subindustry)",
+        "hypothesis": "Two-event PEAD composite: blend the standardized surprise of the last two settled earnings events. Stocks that beat in BOTH of the last two quarters have a sustained fundamental uptrend (fundamental momentum) and exhibit stronger, more persistent drift; additive blend avoids requiring both legs extreme simultaneously and lowers turnover.",
+        "decorrelation_rationale": "Both legs are quarter-scale stale earnings events normalized by the 12-event average move; neither references recent price returns or volume. Averaging two quarterly events makes the signal even smoother and slower than reversal (which is 1-10 day), structurally pushing correlation with a short-term-reversal x volume pool well below 0.7.",
+        "settings": {
+          "decay": 16,
+          "truncation": 0.03,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(sign(announcement_effect_2) * sqrt(abs(announcement_effect_2)), subindustry)",
+        "hypothesis": "Sign-preserving compressed PEAD: take the direction of the last settled earnings surprise and dampen its magnitude with a signed square-root so extreme single-event jumps do not dominate. This isolates the drift DIRECTION (which is what underreaction propagates) while limiting tail concentration; group_zscore centers within subindustry.",
+        "decorrelation_rationale": "sign() keeps only the earnings-surprise direction, which is set by a quarter-old fundamental event, not recent returns. The signed_power-style compression deliberately strips magnitude correlation with realized volatility/return-size, the exact channel through which range/candle signals leaked into the reversal pool in iteration-1.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(announcement_effect_2 / (vec_avg(ern4_20dclshvxern) + 1), subindustry)",
+        "hypothesis": "Vol-standardized PEAD (true SUE): divide the last settled earnings jump by the stock's 20-day earnings-EXCLUDED realized volatility (ern4_20dclshvxern). A +X% jump on a calm stock is a far larger genuine surprise than the same jump on a habitually volatile name; standardizing by ex-earnings vol gives a cleaner surprise z-score that drifts.",
+        "decorrelation_rationale": "The denominator is earnings-EXCLUDED realized vol, so it does not reintroduce the recent-return-magnitude channel; the numerator is a stale quarterly event. The whole construct is a fundamental surprise per unit of baseline noise, mechanically distinct from -returns x relative-volume. Using the ex-earnings vol (not raw vol) is the deliberate guard against becoming a volatility-x-direction reversal proxy.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(announcement_effect_2 + announcement_effect_3 + announcement_effect_7 + announcement_effect_8, subindustry)",
+        "hypothesis": "Multi-quarter fundamental-momentum PEAD: sum earnings-day effects across several past events to capture firms with a persistent string of positive (or negative) earnings reactions. Persistent surprisers under-priced by a market that anchors on stale expectations keep drifting; summing dilutes single-event noise and yields very low turnover.",
+        "decorrelation_rationale": "Aggregates discrete earnings events spanning ~2 years of quarters \u2014 a horizon and information source totally disjoint from 1-10 day price reversal. It contains no returns or volume term at all, so it is among the most structurally orthogonal forms to a short-term-reversal x volume pool.",
+        "settings": {
+          "decay": 16,
+          "truncation": 0.03,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "trade_when(days_from_last_change(announcement_effect_2) < 40, group_rank(announcement_effect_2 / (abs_avg_pct_move_announcements_12 + 1), subindustry), -1)",
+        "hypothesis": "Event-gated PEAD: only hold the standardized-surprise position in the ~40 trading days immediately after the announcement field last updated (i.e., right after a fresh earnings event reshuffles the ordinals), when drift is empirically strongest, and close the position (-1) otherwise. Concentrates exposure in the live-drift window and improves margin/fitness.",
+        "decorrelation_rationale": "days_from_last_change keys off the discrete earnings-event clock, not the price clock, so positions turn on/off with earnings calendar timing rather than with recent returns. The gating makes the signal event-driven and episodic \u2014 a fundamentally different trading rhythm from the always-on daily reversal pool, driving self-correlation down while keeping the same orthogonal PEAD core.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  },
+  {
+    "family": "news_sentiment",
+    "economic_thesis": "Sentiment is impounded with a lag: retail/social attention and analyst opinion move ahead of the price adjustment, and the market under-reacts to the *level* of sentiment over short horizons. So a DECAYED sentiment level (not its 1-day change, and never a function of returns) predicts a short-horizon DRIFT in the SAME direction as the sentiment \u2014 long high-sentiment names, short low-sentiment names. This is structurally orthogonal to the submitted short-term-reversal x volume pool for two reasons: (1) the signal never references returns/close/volume, so it cannot be a re-encoding of recent return direction; (2) it is a CONTINUATION/drift bet (buy good-news names) which is the economic OPPOSITE of reversal's \"buy recent losers / bounce\" \u2014 a reversal proxy would have to be long recent losers, whereas a high-sentiment name is typically a recent winner. The information variable (social sentiment polarity, attention/buzz, analyst composite mood) is a fundamentally different driver than price-microstructure mean-reversion. Real confirmed MATRIX fields: socialmedia12 scl12_sentiment (cov 1.0), scl12_buzz (cov 1.0), snt_value=NEGATIVE sentiment cov 1.0; sentiment1 snt1_cored1_score (analyst composite, bullish>5), snt1_d1_dynamicfocusrank (0-100 short-term analyst signal), daily_equity_mood_indicator / weekly_equity_mood_index (composite mood levels). Smoothing via ts_decay_linear/ts_mean (decay 12-16) captures the lag of impounding while damping turnover into the 15-35% band; subindustry neutralization removes sector mood beta so only idiosyncratic sentiment drift remains.",
+    "candidates": [
+      {
+        "expression": "group_rank(ts_decay_linear(scl12_sentiment, 14) - ts_mean(scl12_sentiment, 60), subindustry)",
+        "hypothesis": "Sentiment DRIFT: rank a stock by how much its recent (decayed) social sentiment exceeds its own 60-day baseline, within subindustry. Long names whose sentiment has risen above their normal level; short names below. The drift continues short-horizon because the market impounds the new sentiment regime with lag. The self-baseline (minus ts_mean,60) makes it a relative-mood-shift signal, not a static popularity proxy.",
+        "decorrelation_rationale": "Contains no price, return, or volume term whatsoever, so it cannot algebraically reduce to rank(-returns)*rank(volume...). It is long recent good-news names (often recent WINNERS) which is the opposite tilt to reversal (long recent losers). Subindustry-relative sentiment-vs-own-baseline is a pure information variable, expected corr < 0.4 with the reversal x volume pool.",
+        "settings": {
+          "decay": 14,
+          "truncation": 0.05,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "trade_when(scl12_buzz > ts_mean(scl12_buzz, 22), group_rank(ts_decay_linear(scl12_sentiment, 12), subindustry), -1)",
+        "hypothesis": "Attention-gated sentiment drift: only take the sentiment-level position when current buzz (attention) is above its 22-day average, i.e. when there is FRESH news/social flow that the market is still impounding; otherwise flatten (trade_when ... -1 closes the position). The lag-impounding effect is strongest precisely when attention spikes, so gating raises fitness and concentrates turnover into informative days.",
+        "decorrelation_rationale": "Both legs (scl12_sentiment level and scl12_buzz attention) are pure sentiment/attention fields, no returns or price. The trade_when gate keys off attention, not off a down-day, so it is not the candle/range 'closed near low' construction that previously aliased to -returns. Drift (long bullish-sentiment) is directionally opposite to reversal, driving low correlation.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_neutralize(ts_decay_linear(scl12_sentiment, 14) * ts_zscore(scl12_buzz, 22), subindustry)",
+        "hypothesis": "Conviction-weighted sentiment: multiply the decayed sentiment level by the standardized buzz (ts_zscore of attention) so that the position size scales with how abnormal the attention is. High-conviction = bullish sentiment + abnormally high attention => strongest expected forward drift, mirroring the post-event-attention underreaction literature. Subindustry-neutralized so only idiosyncratic sentiment x attention survives.",
+        "decorrelation_rationale": "The multiplier is attention z-score (a sentiment-dataset field), NOT trading volume from the price-volume dataset, so this is explicitly NOT rank(volume/ts_mean(volume)). No return term anywhere. The economic axis is information-conviction, orthogonal to price mean-reversion; the sign tilt (long bullish) is anti-reversal.",
+        "settings": {
+          "decay": 14,
+          "truncation": 0.05,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_decay_linear(snt1_d1_dynamicfocusrank, 14), subindustry) - group_rank(-ts_decay_linear(snt_value, 14), subindustry)",
+        "hypothesis": "Cross-source sentiment confirmation: combine the analyst short-term focus rank (snt1_d1_dynamicfocusrank, higher=buy) with social polarity. snt_value is NEGATIVE sentiment, so -snt_value is bullish polarity; subtracting group_rank(-(-snt_value)) i.e. subtracting the BEARISH rank tilts long where BOTH analyst focus is bullish AND social sentiment is positive. Agreement across two independent sentiment channels gives a cleaner, lag-impounded drift signal than either alone (iteration-1 showed single raw fields are weak).",
+        "decorrelation_rationale": "Two distinct sentiment sources (analyst composite + social), zero price/return/volume content. Multi-source agreement is a genuinely different mechanism from short-term reversal; it is long consensus-bullish names (anti-reversal direction). snt_value sign handled correctly (it is a NEGATIVE-sentiment field). Expected corr well below 0.7 with the reversal pool.",
+        "settings": {
+          "decay": 14,
+          "truncation": 0.03,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_neutralize(ts_decay_linear(snt1_cored1_score, 12), subindustry) + group_neutralize(ts_decay_linear(scl12_sentiment, 12), subindustry)",
+        "hypothesis": "Additive analyst+social mood composite: blend the decayed proprietary analyst composite score (snt1_cored1_score, bullish>5) with decayed social sentiment, each subindustry-neutralized then summed. The additive (rather than multiplicative) blend is robust: a stock needs to be liked by analysts OR social, not extreme on both simultaneously, lowering turnover and interaction noise (handover lesson: additive blends reduce turnover and correlation). Captures the lagged impounding of consensus mood.",
+        "decorrelation_rationale": "Pure fundamental/social sentiment composite, no price-volume terms. Additive cross-source construction is economically distinct from reversal x volume and from the candle/VWAP family that previously failed. Long high-consensus-mood names = continuation tilt, opposite to reversal, so correlation with the -returns x volume pool should be low.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_neutralize(ts_decay_linear(snt1_cored1_score, 12) * sign(ts_delta(ts_mean(scl12_sentiment, 5), 5)), subindustry)",
+        "hypothesis": "Analyst level x social-sentiment ACCELERATION: take the decayed analyst composite score and flip/keep its sign according to whether smoothed social sentiment is rising or falling over the last 5 days (sign of the 5-day change of the 5-day-mean social sentiment). Go long analyst-favored names only while social sentiment is also turning up \u2014 a two-channel momentum-of-opinion signal that front-runs the lagged price adjustment to improving sentiment.",
+        "decorrelation_rationale": "The acceleration term is the CHANGE of social sentiment, not of price, so it is not a momentum/reversal price signal. Combining analyst level with social-sentiment direction is a distinct opinion-dynamics mechanism. No returns/close/volume appear, structurally precluding a reversal-proxy aliasing; sign keyed to sentiment trend keeps it anti-reversal.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.03,
+          "neutralization": "subindustry",
+          "universe": "TOP3000"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  },
+  {
+    "family": "options_implied",
+    "economic_thesis": "Options markets price informed positioning and risk-premia that the spot tape does not reveal until later, making them structurally orthogonal to a short-term-reversal x volume signal. Three independent inefficiencies are exploited: (1) PUT-CALL IV SKEW encodes informed downside demand -- steep put skew reflects hedging/bearish bets placed ahead of negative catalysts, predicting cross-sectional underperformance (go short steep-skew names, long flat/call-skew names). (2) VARIANCE RISK PREMIUM (implied vol rich vs realized vol) -- names whose options are richly priced relative to delivered volatility underperform as the insurance premium decays and crash-fear mean-reverts; conversely cheap-IV/high-RV names are underpriced. (3) PUT/CALL POSITIONING FLOW (put open interest rising vs its own history) marks accumulating bearish positioning. The decisive decorrelation guardrail: I deliberately avoid raw ts_delta of the IV LEVEL (which spikes mechanically when price falls and would proxy -returns), and instead use direction-agnostic IV SHAPE (put-minus-call, skew steepness), IV/RV RATIOS, and PCR positioning relative to own baseline -- none of which is a function of yesterday's return sign, so they should clear the 0.70 self-correlation gate against the reversal x volume pool. All fields are high-coverage (0.95-0.98) MATRIX fields confirmed via all_datafields on option8/option9/option6. Group neutralization (subindustry) removes the sector-level vol-level bias so the signal is the within-peer relative positioning rather than a defensive/high-beta tilt.",
+    "candidates": [
+      {
+        "expression": "group_rank(ts_mean(implied_volatility_put_30 - implied_volatility_call_30, 5) / implied_volatility_mean_30, subindustry)",
+        "hypothesis": "Put-call IV skew (put ATM IV minus call ATM IV, normalized by the IV level and smoothed 5d) is a direct read of informed downside demand. Steep put skew = traders paying up for downside protection/bearish bets ahead of bad news, which predicts subsequent underperformance; the rank goes long flat/inverted-skew names and short steep-put-skew names. Normalizing by implied_volatility_mean_30 removes the trivial high-vol-name confound; subindustry group_rank removes sector vol-level bias.",
+        "decorrelation_rationale": "Uses IV SHAPE (put-minus-call), not IV level or its delta, so it is not a mechanical function of yesterday's return sign. Skew is a positioning/term-structure state that persists across days and is set by the option order book, not the close-to-close return, so it should be near-zero correlated with rank(-returns)*rank(volume/ts_mean(volume,N)). Smoothing 5d further removes any same-day price-reaction component that could leak into a return proxy.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(implied_volatility_mean_30 / historical_volatility_20 - 1, subindustry)",
+        "hypothesis": "Variance risk premium: when 30d implied vol is rich relative to 20d realized (close-to-close) vol, the option market is over-charging for insurance/crash fear; such names tend to underperform as the premium bleeds and IV mean-reverts down. Short high IV/RV (richly-implied) names, long cheap IV/RV (high realized, low implied) names. Subindustry neutralization removes the systematic IV/RV level differences between low-vol and high-vol sectors.",
+        "decorrelation_rationale": "A ratio of two volatility magnitudes (both ~unsigned), it carries no information about the sign of recent returns and therefore cannot proxy -returns. It is a pure risk-premium/level signal orthogonal to short-term reversal. RV here is a level (std of returns), not a return, so the multiply-by-volume reversal pool has essentially no shared mechanism.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(ts_mean(implied_volatility_put_30 - implied_volatility_call_30, 5) / implied_volatility_mean_30, subindustry) + group_zscore(historical_volatility_20 / implied_volatility_mean_30 - 1, subindustry)",
+        "hypothesis": "Flagship multi-signal: combine informed-downside skew (short steep put skew) with the variance risk premium expressed as the cheapness leg (long names where realized exceeds implied, i.e. options underprice future risk). The two legs reinforce: a name with flat/inverted skew AND high RV/IV is structurally cheap and under-hedged; a name with steep put skew AND rich IV is structurally expensive and over-hedged. Iteration-1 showed single raw ratios are weak (Sharpe ~0.3-0.45), so this combines two orthogonal option signals to reach Sharpe>1.25.",
+        "decorrelation_rationale": "Both legs are vol-shape / vol-ratio states (put-minus-call IV and RV/IV), neither a function of return direction, so the composite stays orthogonal to the reversal x volume pool. group_zscore on each leg before summing keeps the two mechanisms balanced and prevents either from collapsing into a beta/vol-level tilt that could correlate with volume shocks.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 14,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_rank(-(pcr_oi_30 - ts_mean(pcr_oi_30, 60)), subindustry)",
+        "hypothesis": "Put/call open-interest positioning flow: when a name's 30d put/call open-interest ratio rises above its own 60-day baseline, bearish positioning is accumulating, which historically precedes underperformance; the negative sign goes short names with rising relative put OI and long names with falling put OI (bullish/short-covering positioning). Using the deviation from the stock's own 60d mean isolates the positioning CHANGE from the stock's structural PCR level.",
+        "decorrelation_rationale": "Open interest is a stock of outstanding contracts (positioning), not a price return; its deviation from a 60d baseline reflects flow accumulation over weeks, not yesterday's move. It is therefore mechanically independent of rank(-returns) and of same-day volume shocks (option OI != equity volume). This is the purest non-price flow signal in the fleet, expected to have the lowest self-correlation.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(-ts_mean(implied_volatility_mean_skew_30, 5), subindustry) + group_zscore(historical_volatility_20 / implied_volatility_mean_30, subindustry) + group_zscore(-pcr_oi_30, subindustry)",
+        "hypothesis": "Triple composite uniting all three option mechanisms: (a) -skew steepness (vendor implied_volatility_mean_skew_30, short steep-skew names); (b) variance-risk-premium cheapness (RV/IV, long under-priced names); (c) -put/call OI level (long names with low relative put positioning). A name scoring high is simultaneously flat-skewed, cheap on the VRP, and call-heavy in OI -- three independent confirmations of favorable option-market positioning. Breadth across three signals should lift Sharpe and robustness vs any single raw ratio.",
+        "decorrelation_rationale": "All three legs are option positioning/risk-premium states (skew shape, vol ratio, OI ratio) -- none derived from the equity close-to-close return -- so the composite is structurally orthogonal to the reversal x volume pool. Averaging three decorrelated-from-returns signals via group_zscore further dilutes any residual price-reaction leakage, pushing expected self-correlation well below 0.5.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 14,
+          "truncation": 0.03
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "signed_power(zscore(ts_decay_linear(implied_volatility_put_30 - implied_volatility_call_30 > implied_volatility_mean_30 * 0.05, 25)), 2)",
+        "hypothesis": "Tutorial-idiom applied to skew steepening as a catalyst signal: the indicator fires when the put-minus-call IV gap exceeds 5% of the IV level (a meaningfully steep, informed put-skew state), then ts_decay_linear(...,25) accumulates how persistently a name has been in that informed-bearish regime over the past 25 days, zscored cross-sectionally and signed_power(.,2) to sharpen the tails. High persistent steep-skew names are the informed-bearish cohort (expected to underperform; with subindustry neutralization the cross-section nets long the flat-skew cohort).",
+        "decorrelation_rationale": "The signal is a 25-day decayed BINARY regime indicator on IV SHAPE (put-minus-call vs a threshold), not on any return -- it measures how long a name has been in an informed-bearish skew state, a slow positioning variable that cannot track yesterday's return sign. The decay-25 horizon and the threshold-crossing construction make it a fundamentally different time-scale and mechanism from the 1-day reversal pool, strongly favoring a low self-correlation.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 16,
+          "truncation": 0.03
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "residual_momentum",
+    "economic_thesis": "Industry-relative (\"residual\") momentum, constructed in the classic Jegadeesh-Titman 12-1 form that SKIPS the most recent ~1 month, is a genuinely different mechanism from the existing short-term-reversal x volume pool. Two named risk-premium sources: (1) behavioral underreaction / slow information diffusion within peer groups \u2014 investors anchor on stale industry-relative valuations and adjust gradually, so industry-relative winners keep winning over 2-12 month horizons; and (2) the disposition effect / anchoring bias underlying 52-week-high proximity (frog-in-the-pan: stocks whose price information arrives smoothly and that sit near their 52wk high are systematically under-bought because the high acts as a psychological ceiling). Crucially these go LONG recent (industry-relative) winners \u2014 the OPPOSITE directional sign to short-term reversal, which longs recent losers. The decisive orthogonality lever is the skip-month (drop the last 20-21 days): that surgically removes the 1-month reversal window the submitted pool trades, so the residual signal cannot be a proxy for recent return direction. Iteration-1 raw momentum failed (Sharpe ~0) because it was neither industry-residualized nor skip-month'd; this family fixes both, and adds quality/low-vol and 52wk-high overlays to lift Sharpe past 1.25 while staying decorrelated. Horizon: 2-12 month medium-term; turnover naturally low (15-30%) because the signal is slow-moving. Neutralization is built INTO the template via group_neutralize/group_rank to avoid the neutralization-decay collapse trap.",
+    "candidates": [
+      {
+        "expression": "group_rank(ts_mean(ts_sum(group_neutralize(returns, subindustry), 250) - ts_sum(group_neutralize(returns, subindustry), 21), 5), subindustry)",
+        "hypothesis": "Residual momentum, Jegadeesh-Titman 12-1: cumulative SUBINDUSTRY-residualized return over ~250 days MINUS the last ~21 days (skip-month), 5-day smoothed, then ranked within subindustry. Goes long peer-relative winners excluding the most recent month. Captures slow within-industry information diffusion / behavioral underreaction.",
+        "decorrelation_rationale": "The skip-21-day term is the explicit decorrelator: it subtracts out the exact 1-month window that the submitted short-term-reversal x volume pool trades, so the signal carries ZERO recent-return-direction information. Direction is also opposite (longs winners, not losers). Double residualization (group_neutralize inside + group_rank outside on subindustry) strips sector/peer beta. Slow 250d horizon means PnL is driven by 2-12 month drift, structurally uncorrelated with 1-day reversal PnL. Expect self-corr well under 0.4.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "SUBINDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_sum(group_neutralize(returns, industry), 230) - ts_sum(group_neutralize(returns, industry), 20), industry)",
+        "hypothesis": "Same residual 12-1 momentum mechanism but residualized and ranked on INDUSTRY (coarser group) with 230/20 windows. Long industry-relative medium-term winners ex last month. The coarser industry axis gives a slightly different residual and a different tradeable cross-section than the subindustry version.",
+        "decorrelation_rationale": "Identical skip-month logic removes recent-return proxy; opposite sign to reversal. Different group axis (industry vs subindustry) and windows (230/20) make it decorrelated both from the reversal pool AND from candidate 1, so it adds an independent slot in the residual-momentum family before self-correlation saturation kicks in. Slow horizon => low turnover, PnL orthogonal to 1-day reversal.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_mean(ts_rank(close, 250), 5), industry)",
+        "hypothesis": "52-week-high proximity (George-Hwang). ts_rank(close,250) is high (~1) when today's close sits near its 52-week high. 5-day smoothed and ranked within industry. Anchoring/disposition bias: stocks near their 52wk high are under-bought because the high is a psychological ceiling, so they continue to outperform.",
+        "decorrelation_rationale": "This is a price-LEVEL anchoring signal, NOT a recent-return signal. ts_rank(close,250) depends on where the current price sits in a 1-year distribution, which barely moves day-to-day \u2014 completely different from -returns. It is also not a candle/range or VWAP construction (those failed iteration-1 at 0.6-0.87 corr because they proxy a down day). A stock can be near its 52wk high AND have a flat/down recent day, breaking any link to the reversal pool. Industry-relative rank removes sector tilt. Expect self-corr <0.4.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_sum(group_neutralize(returns, industry), 230) - ts_sum(group_neutralize(returns, industry), 20), industry) * group_rank(-ts_std_dev(group_neutralize(returns, industry), 230), industry)",
+        "hypothesis": "Frog-in-the-pan residual momentum: residual 12-1 momentum MULTIPLIED by path-smoothness (low volatility of the industry-residual return stream). Stocks whose residual outperformance arrived in a smooth, continuous-information way (low residual vol) are underreacted to more strongly than jumpy ones, so the smooth winners have stronger continuation.",
+        "decorrelation_rationale": "Both legs are slow (230-day) and residualized; neither contains a recent-return-direction term, and the skip-20 keeps the momentum leg off the reversal window. The smoothness leg (-ts_std_dev of residual returns) is a quality/path measure orthogonal to both reversal and to plain momentum, adding a second mechanism that further separates this from the pool. Multiplicative interaction concentrates conviction on smooth winners, distinct PnL profile. Expect self-corr <0.4.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_rank(close, 250), industry) * group_rank(ts_sum(group_neutralize(returns, industry), 230) - ts_sum(group_neutralize(returns, industry), 20), industry)",
+        "hypothesis": "Two-mechanism momentum combo: 52-week-high proximity (anchoring) MULTIPLIED by residual 12-1 momentum (underreaction). Requires a stock to be BOTH near its 52wk high AND an industry-relative medium-term winner \u2014 a high-conviction continuation signal where two independent behavioral biases agree.",
+        "decorrelation_rationale": "Both legs are level/slow-horizon and skip the recent month; the product is doubly removed from recent-return direction. Combining two distinct mechanisms (price-level anchoring x residual return drift) gives a PnL stream that is its own animal versus the reversal pool, and versus the single-leg candidates above (lower mutual correlation inside the family too). No candle/VWAP/raw-returns term anywhere. Expect self-corr <0.4.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_rank(close, 250), industry) * group_rank(-ts_std_dev(returns, 120), industry)",
+        "hypothesis": "52-week-high proximity x low-volatility quality (defensive momentum / betting-against-beta overlay). Long stocks that are near their 52wk high AND have low recent realized volatility \u2014 the calm, steadily-appreciating compounders that low-vol and momentum literatures both favor.",
+        "decorrelation_rationale": "Neither leg is a recent-return-direction signal: one is a 1-year price-level rank, the other is realized volatility (a second-moment quantity, sign-agnostic). The low-vol leg is exactly the defensive/quality dimension iteration-1 never combined with anchoring. PnL is driven by slow level + risk characteristics, structurally orthogonal to 1-day reversal x volume. Provides a more defensive, lower-turnover member of the family for pool diversification. Expect self-corr <0.4.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 16,
+          "truncation": 0.05
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  },
+  {
+    "family": "value_quality_combo",
+    "economic_thesis": "Cross-sectional value and quality is a real, persistent inefficiency distinct from short-term price reversal. Cheap firms (high EBIT/EV, high operating-cashflow yield) earn a risk/behavioral premium, and that premium is sharply improved by conditioning on QUALITY: profitability (return on assets) and earnings quality via accruals (operating cash flow exceeding accounting earnings predicts persistence and avoids value traps). A single raw ratio gave Sharpe ~0.4 at ~3% turnover in iteration-1; the lift to Sharpe>1.25 comes from BREADTH \u2014 standardizing 3-5 weakly-correlated fundamental signals (earnings yield + cashflow yield + profitability + accruals quality, minus leverage/investment drags) and summing them, all neutralized within industry so the score reflects firm-specific fundamental mispricing rather than sector tilts. Crucially every signal is a balance-sheet/income-statement quantity with NO recent-return or volume term, so it cannot be a disguised proxy for (recent-negative-return)*volume \u2014 the exact mechanism that sank iteration-1's intraday/candle forms on the self-correlation gate. Built entirely on confirmed fundamental6 fields (fundamental7 has no MATRIX access on this account). All six expressions validate locally.",
+    "candidates": [
+      {
+        "expression": "group_zscore(ebit / (enterprise_value + 1), industry) + group_zscore(cashflow_op / (enterprise_value + 1), industry) + group_zscore(ebit / (assets + 1), industry) + group_zscore((cashflow_op - ebit) / (assets + 1), industry)",
+        "hypothesis": "Core 4-signal value+quality composite: EBIT/EV (earnings yield) + operating-cashflow yield (CFO/EV) + EBIT/assets (operating profitability) + accruals quality (CFO minus EBIT, scaled by assets, high when earnings are cash-backed). Each leg is industry z-scored then summed so breadth lifts the raw Sharpe~0.4 single-ratio signal toward the gate while industry-neutralizing sector value tilts.",
+        "decorrelation_rationale": "Purely fundamental (EV, EBIT, CFO, assets) with zero price/volume/returns terms, so it is structurally orthogonal to the submitted short-term-reversal*volume pool. The accruals-quality leg in particular is an accounting-data construct with no overlap with recent return direction, directly avoiding the iteration-1 'closed-near-low = down-day' proxy failure.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(ts_mean(ebit, 3) / (enterprise_value + 1), industry) + group_zscore(ts_mean(cashflow_op, 3) / (enterprise_value + 1), industry) + group_zscore(ts_mean(ebit, 3) / (assets + 1), industry) + group_zscore((cashflow_op - ebit) / (assets + 1), industry)",
+        "hypothesis": "Same core composite but the value/profitability legs are smoothed with ts_mean(...,3) on the numerators to damp single-period fundamental noise and report-date jumps, lowering turnover and stabilizing the signal while keeping the accruals-quality leg raw for freshness.",
+        "decorrelation_rationale": "Identical fundamental basis, no return/volume term; the ts_mean smoothing further removes any incidental short-horizon co-movement with price-driven signals. Orthogonal mechanism (valuation + quality) to the reversal*volume pool.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(ebitda / (enterprise_value + 1), industry) + group_zscore(cashflow_op / (enterprise_value + 1), industry) + group_zscore((equity + bookvalue_ps) / (enterprise_value + 1), industry) + group_zscore(ebit / (assets + 1), industry) + group_zscore((cashflow_op - ebit) / (assets + 1), industry)",
+        "hypothesis": "5-signal wider-breadth composite adding a book/equity-to-EV value leg and using EBITDA/EV (less sensitive to D&A policy) alongside CFO yield, profitability and accruals quality. More independent value angles = more breadth to push Sharpe past 1.25.",
+        "decorrelation_rationale": "All five legs are valuation/profitability/quality fundamentals; none reference returns or volume. Adding a book-value leg broadens the value mechanism without introducing any price-reversal proxy, keeping correlation to the reversal*volume pool low.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(rank(ebit / (enterprise_value + 1)) + rank(cashflow_op / (enterprise_value + 1)) + rank(ebit / (assets + 1)) + rank((cashflow_op - ebit) / (assets + 1)) - rank((capex + depre_amort) / (assets + 1)), industry)",
+        "hypothesis": "Rank-aggregated value+quality score (robust to outliers via cross-sectional rank) summing earnings yield, cashflow yield, profitability and accruals quality, MINUS an investment/asset-growth drag (capex+D&A intensity), which empirically predicts lower future returns (investment factor). The combined rank score is then industry z-scored.",
+        "decorrelation_rationale": "Rank transforms of fundamental ratios only; the investment-drag leg is a capital-spending intensity, completely unrelated to recent price moves or volume. No reversal proxy, so low correlation to the existing PV pool.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 14,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(winsorize(ebit / (enterprise_value + 1), std=4), industry) + group_zscore(winsorize(cashflow / (enterprise_value + 1), std=4), industry) + group_zscore(winsorize(ebit / (assets + 1), std=4), industry) + group_zscore(winsorize((cashflow_op - ebit) / (assets + 1), std=4), industry) - group_zscore(winsorize(debt / (assets + 1), std=4), industry)",
+        "hypothesis": "Winsorized 5-signal composite: earnings yield + cashflow yield (annual cashflow) + profitability + accruals quality, MINUS leverage (debt/assets) as a balance-sheet-quality penalty (over-levered firms are lower quality). Winsorize(std=4) on each ratio controls fundamental outliers before industry z-scoring.",
+        "decorrelation_rationale": "Entirely fundamental; the leverage penalty is a balance-sheet ratio with no price content. No returns/volume anywhere, so it captures a distinct value-quality mechanism orthogonal to short-term reversal.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.03
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      },
+      {
+        "expression": "group_zscore(cashflow_op / (enterprise_value + 1), industry) + group_zscore((ebit - capex) / (enterprise_value + 1), industry) + group_zscore((cashflow_op - capex - cashflow_dividends) / (assets + 1), industry) + group_zscore((cashflow_op - ebit) / (assets + 1), industry)",
+        "hypothesis": "Free-cash-flow-tilted value+quality composite: operating cashflow yield + (EBIT minus capex)/EV (a maintenance-FCF yield) + retained free cash flow (CFO minus capex minus dividends, scaled by assets, a self-funding/quality signal) + accruals quality. Emphasizes cash generation net of investment and payout as the quality dimension.",
+        "decorrelation_rationale": "Cash-flow and capex/dividend fundamentals only; retained-FCF and accruals legs are accounting constructs with no relationship to recent return direction or volume. Distinct cash-generation mechanism, low correlation to the reversal*volume pool.",
+        "settings": {
+          "universe": "TOP3000",
+          "neutralization": "INDUSTRY",
+          "decay": 12,
+          "truncation": 0.05
+        },
+        "fields_confirmed_real": true,
+        "locally_validated": true
+      }
+    ]
+  },
+  {
+    "family": "analyst_quality",
+    "economic_thesis": "Analyst-signal inefficiencies that are NOT proxies for recent return direction. The core mechanism is the Diether-Malloy-Scherbina dispersion anomaly: stocks with high disagreement among analyst forecasts (high estimate dispersion = std/|mean|) are systematically OVERPRICED because optimistic investors dominate price-setting when short-selling is constrained, so they earn LOW future returns \u2014 short high-dispersion, long low-dispersion. This is a cross-sectional cost-of-information / belief-heterogeneity signal driven by the analyst forecast cross-section, mechanically independent of close-to-close price moves, so it should be orthogonal to a short-term-reversal x volume pool (which is fundamentally a recent-return-direction signal). I layer two further analyst mechanisms that are also direction-agnostic: (1) NET TARGET-PRICE revision breadth (fraction of analysts raising minus lowering price targets) \u2014 a slow-moving consensus-drift / sticky-expectations effect distinct from price reversal; and (2) NET RECOMMENDATION tilt (buy minus sell %) as a quality lean. Critically, I gate breadth signals on coverage (num_analysts > 3 / coverage > 3) so the signal only trades names where the analyst cross-section is statistically meaningful \u2014 this is the breadth-x-coverage construction. Dispersion is built on annual EPS estimate std normalized by |mean| (a unit-free disagreement ratio), group-neutralized within subindustry/industry so it captures within-peer disagreement rather than sector-level estimate volatility. None of these legs multiply by or rank on returns/close/volume, so the signal is economically a fundamentals-expectations signal, not a disguised reversal. Orthogonal to PV by construction. Fields are confirmed real via all_datafields on analyst4 and model17 (high-coverage MATRIX: annual EPS mean/std/number at ~0.99/0.67/0.99 coverage; model17 dispersion/recommendation/target/coverage at ~0.42).",
+    "candidates": [
+      {
+        "expression": "trade_when(num_analysts_earnings_estimate > 3, -group_rank(stddev_eps_estimate_next_year / (abs(anl4_fs_detail_estimates_basic_af_v4_nd_eps_mean)+0.5), subindustry) + group_rank(net_analyst_earnings_revision_pct_coverage, subindustry), -1)",
+        "hypothesis": "Primary thesis. Combines the dispersion anomaly (short high disagreement: -rank of std/|mean|) with net earnings-revision breadth (long names where more analysts are raising than lowering estimates), gated to only trade stocks with >3 covering analysts so the cross-sectional statistic is meaningful. High disagreement = overpriced (negative future return); positive net revisions = improving fundamentals not yet fully priced. Two distinct analyst mechanisms summed for a broader composite.",
+        "decorrelation_rationale": "Neither leg references returns, close, or volume. Dispersion is a belief-heterogeneity cross-section; revision breadth is a consensus-drift count. The reversal pool is rank(-returns)*rank(volume/...) \u2014 a recent-return-direction x participation signal. There is no mechanical overlap: a stock can have high dispersion regardless of whether it went up or down today. trade_when freezes positions when coverage<=3, further decoupling from the dense PV universe. Expect self-corr well below 0.7.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(-anl4_fs_detail_estimates_basic_af_v4_nd_eps_std / (abs(anl4_fs_detail_estimates_basic_af_v4_nd_eps_mean) + 0.5), subindustry)",
+        "hypothesis": "Pure dispersion anomaly using the high-coverage annual EPS estimate std (cov 0.67) normalized by |consensus mean| (cov 0.99). Short high-disagreement stocks, long low-disagreement stocks, ranked within subindustry. Low turnover (estimates update slowly), classic Diether-Malloy-Scherbina edge. Note: handover says raw single ratios are weak, so this is the clean reference leg; the composites are expected to be stronger, but this isolates the orthogonal mechanism.",
+        "decorrelation_rationale": "Built entirely from the analyst forecast cross-section (std and mean of EPS estimates). Contains no price, return, or volume term whatsoever \u2014 it cannot be a proxy for recent return direction. Slow-moving fundamental disagreement is structurally orthogonal to a 1-day-reversal x volume pool. The only shared axis is the universe itself.",
+        "settings": {
+          "decay": 16,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_zscore(zscore(net_analyst_earnings_revision_pct_coverage) + zscore(net_pct_price_target_change_recent_period) - zscore(stddev_eps_estimate_next_year / (abs(anl4_fs_detail_estimates_basic_af_v4_nd_eps_mean)+0.5)), subindustry)",
+        "hypothesis": "Three-signal standardized composite: long positive net earnings-revision breadth, long net price-target raises-minus-cuts, short high estimate dispersion. Each leg zscored to equal weight, then group_zscored within subindustry. This is the multi-signal construction the brief recommends over raw ratios \u2014 three independent analyst dimensions (revision direction, target direction, disagreement) blended into one quality-of-expectations score.",
+        "decorrelation_rationale": "All three legs are analyst-cross-section quantities (counts of revisions, counts of target changes, dispersion of estimates). None multiplies by or ranks on returns/volume. Net-revision and net-target are breadth COUNTS (how many analysts moved), not price moves, so they do not encode recent return sign. Equal-weighted standardization dilutes any incidental correlation with PV. Expect strong decorrelation from the reversal pool.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "trade_when(mdl17_score_coverage > 3, group_rank(ts_mean(mdl17_est_z_nettarget_pct, 5), subindustry), -1)",
+        "hypothesis": "Net target-price revision breadth (analysts raising minus lowering price targets over the recent period, already z-standardized in model17) smoothed over 5 days, gated on coverage>3. Sell-side target revisions exhibit drift/underreaction: when the analyst body collectively lifts targets, the stock tends to outperform over subsequent weeks because consensus updates are sticky and incremental. Clean breadth-x-coverage form.",
+        "decorrelation_rationale": "mdl17_est_z_nettarget_pct is a NET COUNT of analysts moving price targets up vs down \u2014 it measures analyst behavior, not the stock's realized price change. A name can have a wave of target upgrades after a flat or even down week. No returns/close/volume term appears. trade_when on coverage>3 keeps it on liquid-but-fundamentally-covered names and freezes elsewhere, decoupling it from the dense reversal universe. Orthogonal economic driver: consensus drift, not mean reversion.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "subindustry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "group_rank(ts_mean(mdl17_est_z_netrec_pct,5) + ts_mean(mdl17_est_z_nettarget_pct,5) - group_zscore(anl4_fs_detail_estimates_basic_af_v4_nd_eps_std/(abs(anl4_fs_detail_estimates_basic_af_v4_nd_eps_mean)+0.5), subindustry), industry)",
+        "hypothesis": "Recommendation tilt + target breadth - dispersion, ranked within industry. Net recommendation (buy minus sell %) and net target revisions are both positive-quality breadth signals; high dispersion is the contrarian short. Smoothing each model17 leg over 5 days reduces noise/turnover. Captures the 'high-conviction, low-disagreement, improving-consensus' quality stock. Multi-signal, industry-neutral variant of the composite for decorrelation diversity vs the subindustry version.",
+        "decorrelation_rationale": "Recommendation %, target-change breadth, and EPS dispersion are all analyst-opinion aggregates with zero price/volume content. The combination is a fundamentals-conviction score. Industry (rather than subindustry) neutralization is used as a cheap decorrelation lever (handover Family-D / Round-4 lesson that swapping the group materially lowers self-corr) so this candidate sits at a different correlation point from the subindustry composite while sharing the orthogonal mechanism. No proxy for recent return direction.",
+        "settings": {
+          "decay": 12,
+          "truncation": 0.03,
+          "universe": "TOP3000",
+          "neutralization": "industry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      },
+      {
+        "expression": "-group_zscore(ts_mean(anl4_fs_detail_estimates_basic_af_v4_nd_eps_std,5) / (abs(anl4_fs_detail_estimates_basic_af_v4_nd_eps_mean) + 0.5), industry)",
+        "hypothesis": "Dispersion anomaly expressed as a smoothed group z-score (continuous, not rank) within industry: short the most-disagreed-upon names, long the consensus names. Using group_zscore instead of group_rank gives a different cross-sectional weighting (tails get more exposure), and the 5-day mean on std stabilizes the estimate. A direct, low-turnover defensive/quality short-disagreement leg.",
+        "decorrelation_rationale": "Identical orthogonal mechanism to candidate 2 (forecast disagreement only, no price/return/volume term) but with z-score weighting and industry neutralization, so it is decorrelated both from the PV reversal pool AND from the rank-based dispersion candidate, giving the pool two non-redundant dispersion expressions. Cannot proxy recent return direction because it contains no return data at all.",
+        "settings": {
+          "decay": 16,
+          "truncation": 0.05,
+          "universe": "TOP3000",
+          "neutralization": "industry"
+        },
+        "locally_validated": true,
+        "fields_confirmed_real": true
+      }
+    ]
+  }
+]

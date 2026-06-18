@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job: the DETERMINISTIC heartbeat (exploitation half).
+  Every 45 minutes it improves on our best alphas, drains the backlog_submitter at the
+  BRAIN 3-wide cap, and refreshes OS stats. Zero Claude tokens. Complements the /loop
+  (exploration half), which Orin runs on a similar cadence to spawn new-family fleets.
+
+  Install:
+    cp scripts/com.samarth.brain.autocycle.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.samarth.brain.autocycle.plist
+  Inspect / run now / stop:
+    launchctl list | grep brain
+    launchctl start com.samarth.brain.autocycle
+    launchctl unload ~/Library/LaunchAgents/com.samarth.brain.autocycle.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.samarth.brain.autocycle</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/scripts/auto_cycle.py</string>
+        <string>--max-sims</string>
+        <string>30</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant</string>
+
+    <!-- every 45 minutes -->
+    <key>StartInterval</key>
+    <integer>2700</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/data/auto_cycle.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/data/auto_cycle.err.log</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>

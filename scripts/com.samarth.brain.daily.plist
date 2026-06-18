@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  launchd job: run the BRAIN daily miner once a day at 18:30 local time.
+  Install:
+    cp scripts/com.samarth.brain.daily.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.samarth.brain.daily.plist
+  Check / run now / unload:
+    launchctl list | grep brain
+    launchctl start com.samarth.brain.daily
+    launchctl unload ~/Library/LaunchAgents/com.samarth.brain.daily.plist
+  Logs land in data/digests/ (digest JSON) and the StandardOut/Error paths below.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.samarth.brain.daily</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/scripts/daily_mine.py</string>
+        <string>--max</string>
+        <string>60</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant</string>
+
+    <!-- Run daily at 18:30. launchd fires missed runs on wake if the Mac was asleep. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key><integer>18</integer>
+        <key>Minute</key><integer>30</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/data/daily_mine.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/SamarthSoni/Projects/Quant/WorldQuant/data/daily_mine.err.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

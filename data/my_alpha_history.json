@@ -1,0 +1,7474 @@
+[
+  {
+    "id": "e7Om15Gl",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 6,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31"
+    },
+    "regular": {
+      "code": "-ts_rank(ts_delta(close, 5), 22)",
+      "description": null,
+      "operatorCount": 3
+    },
+    "dateCreated": "2026-06-17T06:35:43-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-06-17T06:35:44-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4316021,
+      "bookSize": 20000000,
+      "longCount": 1536,
+      "shortCount": 1535,
+      "turnover": 0.3766,
+      "returns": 0.0872,
+      "drawdown": 0.0698,
+      "margin": 0.000463,
+      "sharpe": 1.25,
+      "fitness": 0.6,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.25
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.6
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3766
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3766
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.54,
+          "value": 0.79
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": null,
+    "test": null,
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "gJ16rEel",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 6,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31"
+    },
+    "regular": {
+      "code": "ts_rank(close, 20)",
+      "description": null,
+      "operatorCount": 1
+    },
+    "dateCreated": "2026-06-17T06:28:36-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-06-17T06:28:36-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -4517989,
+      "bookSize": 20000000,
+      "longCount": 1568,
+      "shortCount": 1503,
+      "turnover": 0.2325,
+      "returns": -0.0913,
+      "drawdown": 0.49,
+      "margin": -0.000785,
+      "sharpe": -0.98,
+      "fitness": -0.61,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -0.98
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.61
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2325
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2325
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.42,
+          "value": -0.77
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": null,
+    "test": null,
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "akNE21pv",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 12,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(ts_mean(volume, 5) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-16T04:17:35-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:17:36-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 5632687,
+      "bookSize": 20000000,
+      "longCount": 1482,
+      "shortCount": 1589,
+      "turnover": 0.2318,
+      "returns": 0.1138,
+      "drawdown": 0.0545,
+      "margin": 0.000982,
+      "sharpe": 2.12,
+      "fitness": 1.49,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.12
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.49
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2318
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2318
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.92,
+          "value": 1.57
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 5130446,
+      "bookSize": 20000000,
+      "longCount": 1478,
+      "shortCount": 1585,
+      "turnover": 0.2315,
+      "returns": 0.1301,
+      "drawdown": 0.0545,
+      "margin": 0.001124,
+      "fitness": 1.73,
+      "sharpe": 2.31,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 502241,
+      "bookSize": 20000000,
+      "longCount": 1497,
+      "shortCount": 1605,
+      "turnover": 0.233,
+      "returns": 0.05,
+      "drawdown": 0.0459,
+      "margin": 0.000429,
+      "fitness": 0.55,
+      "sharpe": 1.19,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "9q97P7Zx",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(ts_delta(close, 60) - ts_delta(close, 10))",
+      "description": null,
+      "operatorCount": 4
+    },
+    "dateCreated": "2026-05-16T04:17:18-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:17:19-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -2260615,
+      "bookSize": 20000000,
+      "longCount": 1515,
+      "shortCount": 1514,
+      "turnover": 0.0843,
+      "returns": -0.0457,
+      "drawdown": 0.3386,
+      "margin": -0.001084,
+      "sharpe": -0.52,
+      "fitness": -0.31,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -0.52
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.31
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.0843
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.0843
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.23,
+          "value": -0.56
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": -1738706,
+      "bookSize": 20000000,
+      "longCount": 1507,
+      "shortCount": 1507,
+      "turnover": 0.0847,
+      "returns": -0.0441,
+      "drawdown": 0.3069,
+      "margin": -0.00104,
+      "fitness": -0.29,
+      "sharpe": -0.48,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -521909,
+      "bookSize": 20000000,
+      "longCount": 1544,
+      "shortCount": 1542,
+      "turnover": 0.0826,
+      "returns": -0.052,
+      "drawdown": 0.0953,
+      "margin": -0.001259,
+      "fitness": -0.48,
+      "sharpe": -0.74,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "Grne00KQ",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 12,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(volume / ts_mean(volume, 120))",
+      "description": "<Sam+codex>\nThis alpha captures short-term price reversal when today\u2019s trading volume is elevated relative to its long-term 120-day   average. The signal goes long recent underperformers and short recent outperformers, with stronger conviction when current  volume indicates meaningful market participation. Subindustry neutralization is used to reduce sector-level bias.\n</Sam+codex>",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-16T04:15:55-04:00",
+    "dateSubmitted": "2026-05-16T04:21:03-04:00",
+    "dateModified": "2026-05-16T04:20:45-04:00",
+    "name": "Volume Baseline Reversal 120",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": "PRICE_VOLUME",
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      },
+      {
+        "id": "REGULAR:REGULAR",
+        "name": "Regular Alpha"
+      }
+    ],
+    "grade": "GOOD",
+    "stage": "OS",
+    "status": "ACTIVE",
+    "is": {
+      "pnl": 6923130,
+      "bookSize": 20000000,
+      "longCount": 1467,
+      "shortCount": 1604,
+      "turnover": 0.2879,
+      "returns": 0.1399,
+      "drawdown": 0.049,
+      "margin": 0.000972,
+      "sharpe": 2.24,
+      "fitness": 1.56,
+      "startDate": "2019-01-01",
+      "selfCorrelation": 0.6784,
+      "prodCorrelation": 0.0,
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.24
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.56
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2879
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2879
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.97,
+          "value": 1.64
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": {
+      "startDate": "2024-01-01",
+      "osISSharpeRatio": null,
+      "preCloseSharpeRatio": null,
+      "checks": [
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "IS_SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "OTHERS",
+          "result": "PENDING"
+        }
+      ]
+    },
+    "train": {
+      "pnl": 6271060,
+      "bookSize": 20000000,
+      "longCount": 1463,
+      "shortCount": 1599,
+      "turnover": 0.2879,
+      "returns": 0.159,
+      "drawdown": 0.049,
+      "margin": 0.001105,
+      "fitness": 1.78,
+      "sharpe": 2.4,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 652070,
+      "bookSize": 20000000,
+      "longCount": 1480,
+      "shortCount": 1622,
+      "turnover": 0.2882,
+      "returns": 0.0649,
+      "drawdown": 0.0423,
+      "margin": 0.000451,
+      "fitness": 0.7,
+      "sharpe": 1.47,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": [
+      {
+        "id": "challenge",
+        "name": "Challenge"
+      },
+      {
+        "id": "IQC2026S1",
+        "name": "International Quant Championship 2026 Stage 1"
+      }
+    ],
+    "themes": [],
+    "pyramids": null,
+    "pyramidThemes": {
+      "effective": 0,
+      "pyramids": null
+    },
+    "team": {
+      "id": "P48N1kP",
+      "type": "IQC2026S1",
+      "name": "Quant Newbies",
+      "university": "National University of Singapore"
+    },
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "ZYjKw6X8",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 16,
+      "neutralization": "INDUSTRY",
+      "truncation": 0.03,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(volume / ts_mean(volume, 60))\n#2nd run: tried decay=12, trunc=0.05\n#3rd run: tried decay=16, trunc=0.03",
+      "description": null,
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-16T04:14:52-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:14:52-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "GOOD",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 7283689,
+      "bookSize": 20000000,
+      "longCount": 1513,
+      "shortCount": 1624,
+      "turnover": 0.2561,
+      "returns": 0.1472,
+      "drawdown": 0.0518,
+      "margin": 0.001149,
+      "sharpe": 2.08,
+      "fitness": 1.58,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.08
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.58
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2561
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2561
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.9,
+          "value": 1.81
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 6210749,
+      "bookSize": 20000000,
+      "longCount": 1509,
+      "shortCount": 1620,
+      "turnover": 0.2563,
+      "returns": 0.1575,
+      "drawdown": 0.0518,
+      "margin": 0.001229,
+      "fitness": 1.64,
+      "sharpe": 2.09,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1072940,
+      "bookSize": 20000000,
+      "longCount": 1527,
+      "shortCount": 1637,
+      "turnover": 0.2555,
+      "returns": 0.1069,
+      "drawdown": 0.0338,
+      "margin": 0.000837,
+      "fitness": 1.4,
+      "sharpe": 2.16,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "npn8wArd",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(close, 20)) * rank(-ts_std_dev(returns, 20))",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-16T04:12:20-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:12:20-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 1823898,
+      "bookSize": 20000000,
+      "longCount": 1324,
+      "shortCount": 1738,
+      "turnover": 0.1189,
+      "returns": 0.0369,
+      "drawdown": 0.2677,
+      "margin": 0.00062,
+      "sharpe": 0.37,
+      "fitness": 0.2,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.37
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.2
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1189
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1189
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.16,
+          "value": 0.06
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 1811887,
+      "bookSize": 20000000,
+      "longCount": 1324,
+      "shortCount": 1729,
+      "turnover": 0.1206,
+      "returns": 0.0459,
+      "drawdown": 0.2677,
+      "margin": 0.000762,
+      "fitness": 0.27,
+      "sharpe": 0.44,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 12010,
+      "bookSize": 20000000,
+      "longCount": 1327,
+      "shortCount": 1774,
+      "turnover": 0.1122,
+      "returns": 0.0012,
+      "drawdown": 0.0736,
+      "margin": 2.1e-05,
+      "fitness": 0.0,
+      "sharpe": 0.01,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "E5qeoEkR",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(volume, 20) / ts_mean(volume, 120)) * rank(-ts_std_dev(returns, 20))",
+      "description": null,
+      "operatorCount": 9
+    },
+    "dateCreated": "2026-05-16T04:11:21-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:11:22-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 178070,
+      "bookSize": 20000000,
+      "longCount": 1386,
+      "shortCount": 1676,
+      "turnover": 0.214,
+      "returns": 0.0036,
+      "drawdown": 0.4269,
+      "margin": 3.4e-05,
+      "sharpe": 0.03,
+      "fitness": 0.0,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.03
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.214
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.214
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.01,
+          "value": -0.16
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 673974,
+      "bookSize": 20000000,
+      "longCount": 1381,
+      "shortCount": 1671,
+      "turnover": 0.216,
+      "returns": 0.0171,
+      "drawdown": 0.4269,
+      "margin": 0.000158,
+      "fitness": 0.04,
+      "sharpe": 0.13,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -495904,
+      "bookSize": 20000000,
+      "longCount": 1404,
+      "shortCount": 1694,
+      "turnover": 0.2063,
+      "returns": -0.0494,
+      "drawdown": 0.0989,
+      "margin": -0.000479,
+      "fitness": -0.24,
+      "sharpe": -0.49,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "WjNVKaMZ",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_std_dev(returns, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-16T04:10:40-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:10:41-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 1417025,
+      "bookSize": 20000000,
+      "longCount": 1322,
+      "shortCount": 1748,
+      "turnover": 0.0771,
+      "returns": 0.0286,
+      "drawdown": 0.3975,
+      "margin": 0.000743,
+      "sharpe": 0.23,
+      "fitness": 0.11,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.23
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.11
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.0771
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.0771
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.1,
+          "value": 0.09
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 1976816,
+      "bookSize": 20000000,
+      "longCount": 1320,
+      "shortCount": 1742,
+      "turnover": 0.0774,
+      "returns": 0.0501,
+      "drawdown": 0.3975,
+      "margin": 0.001295,
+      "fitness": 0.25,
+      "sharpe": 0.39,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -559791,
+      "bookSize": 20000000,
+      "longCount": 1331,
+      "shortCount": 1771,
+      "turnover": 0.076,
+      "returns": -0.0558,
+      "drawdown": 0.1032,
+      "margin": -0.001467,
+      "fitness": -0.37,
+      "sharpe": -0.56,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "blNdpmxp",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(ts_mean(returns, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-16T04:08:14-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:08:15-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -1039806,
+      "bookSize": 20000000,
+      "longCount": 1265,
+      "shortCount": 1806,
+      "turnover": 0.1172,
+      "returns": -0.021,
+      "drawdown": 0.1831,
+      "margin": -0.000359,
+      "sharpe": -0.24,
+      "fitness": -0.1,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -0.24
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.1
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1172
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1172
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.1,
+          "value": -0.12
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": -448688,
+      "bookSize": 20000000,
+      "longCount": 1263,
+      "shortCount": 1800,
+      "turnover": 0.1178,
+      "returns": -0.0114,
+      "drawdown": 0.1831,
+      "margin": -0.000193,
+      "fitness": -0.04,
+      "sharpe": -0.13,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -591118,
+      "bookSize": 20000000,
+      "longCount": 1273,
+      "shortCount": 1830,
+      "turnover": 0.1149,
+      "returns": -0.0589,
+      "drawdown": 0.0872,
+      "margin": -0.001025,
+      "fitness": -0.58,
+      "sharpe": -0.85,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "3qEedmMN",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(ts_mean((vwap - close) / close, 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 9
+    },
+    "dateCreated": "2026-05-16T04:08:01-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:08:02-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3289076,
+      "bookSize": 20000000,
+      "longCount": 1329,
+      "shortCount": 1741,
+      "turnover": 0.1965,
+      "returns": 0.0665,
+      "drawdown": 0.064,
+      "margin": 0.000677,
+      "sharpe": 1.23,
+      "fitness": 0.72,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.23
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.72
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1965
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1965
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.53,
+          "value": 0.76
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3541980,
+      "bookSize": 20000000,
+      "longCount": 1325,
+      "shortCount": 1736,
+      "turnover": 0.1963,
+      "returns": 0.0898,
+      "drawdown": 0.064,
+      "margin": 0.000915,
+      "fitness": 1.07,
+      "sharpe": 1.58,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -252904,
+      "bookSize": 20000000,
+      "longCount": 1343,
+      "shortCount": 1759,
+      "turnover": 0.1971,
+      "returns": -0.0252,
+      "drawdown": 0.0566,
+      "margin": -0.000256,
+      "fitness": -0.21,
+      "sharpe": -0.59,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "LLndezOe",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 8,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(ts_mean((open - close) / (high - low), 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 10
+    },
+    "dateCreated": "2026-05-16T04:07:17-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:07:18-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4337533,
+      "bookSize": 20000000,
+      "longCount": 1332,
+      "shortCount": 1738,
+      "turnover": 0.194,
+      "returns": 0.0877,
+      "drawdown": 0.0603,
+      "margin": 0.000904,
+      "sharpe": 1.57,
+      "fitness": 1.06,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.57
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.06
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.194
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.194
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.68,
+          "value": 1.14
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4460955,
+      "bookSize": 20000000,
+      "longCount": 1328,
+      "shortCount": 1734,
+      "turnover": 0.1942,
+      "returns": 0.1131,
+      "drawdown": 0.0603,
+      "margin": 0.001165,
+      "fitness": 1.46,
+      "sharpe": 1.91,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -123421,
+      "bookSize": 20000000,
+      "longCount": 1349,
+      "shortCount": 1753,
+      "turnover": 0.193,
+      "returns": -0.0123,
+      "drawdown": 0.0534,
+      "margin": -0.000127,
+      "fitness": -0.08,
+      "sharpe": -0.3,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "0mAMoAdv",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 12,
+      "neutralization": "INDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(volume / ts_mean(volume, 60))",
+      "description": null,
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-16T04:04:59-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T04:05:00-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "GOOD",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 7712847,
+      "bookSize": 20000000,
+      "longCount": 1490,
+      "shortCount": 1647,
+      "turnover": 0.3052,
+      "returns": 0.1559,
+      "drawdown": 0.0537,
+      "margin": 0.001021,
+      "sharpe": 2.13,
+      "fitness": 1.52,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.13
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.52
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3052
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3052
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.92,
+          "value": 1.86
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 6564319,
+      "bookSize": 20000000,
+      "longCount": 1486,
+      "shortCount": 1643,
+      "turnover": 0.3053,
+      "returns": 0.1664,
+      "drawdown": 0.0537,
+      "margin": 0.00109,
+      "fitness": 1.57,
+      "sharpe": 2.13,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1148528,
+      "bookSize": 20000000,
+      "longCount": 1504,
+      "shortCount": 1661,
+      "turnover": 0.305,
+      "returns": 0.1144,
+      "drawdown": 0.0382,
+      "margin": 0.00075,
+      "fitness": 1.39,
+      "sharpe": 2.27,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "xAedaqKp",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(volume / ts_mean(volume, 60))",
+      "description": null,
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-16T03:57:08-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:57:08-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 7912351,
+      "bookSize": 20000000,
+      "longCount": 1392,
+      "shortCount": 1678,
+      "turnover": 0.5937,
+      "returns": 0.1599,
+      "drawdown": 0.0714,
+      "margin": 0.000539,
+      "sharpe": 2.15,
+      "fitness": 1.12,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.15
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.12
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.5937
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.5937
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.93,
+          "value": 1.89
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 6177614,
+      "bookSize": 20000000,
+      "longCount": 1389,
+      "shortCount": 1673,
+      "turnover": 0.5931,
+      "returns": 0.1566,
+      "drawdown": 0.0714,
+      "margin": 0.000528,
+      "fitness": 1.01,
+      "sharpe": 1.96,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1734737,
+      "bookSize": 20000000,
+      "longCount": 1405,
+      "shortCount": 1698,
+      "turnover": 0.5961,
+      "returns": 0.1728,
+      "drawdown": 0.0239,
+      "margin": 0.00058,
+      "fitness": 1.94,
+      "sharpe": 3.6,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "npn8bxNx",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_mean(returns, 3)) * rank(volume / ts_mean(volume, 20))",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-16T03:57:04-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:57:04-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 7803507,
+      "bookSize": 20000000,
+      "longCount": 1330,
+      "shortCount": 1740,
+      "turnover": 0.518,
+      "returns": 0.1577,
+      "drawdown": 0.0645,
+      "margin": 0.000609,
+      "sharpe": 1.83,
+      "fitness": 1.01,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.83
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.01
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.518
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.518
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.79,
+          "value": 1.5
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 6195933,
+      "bookSize": 20000000,
+      "longCount": 1327,
+      "shortCount": 1735,
+      "turnover": 0.5191,
+      "returns": 0.1571,
+      "drawdown": 0.0645,
+      "margin": 0.000605,
+      "fitness": 0.94,
+      "sharpe": 1.7,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1607574,
+      "bookSize": 20000000,
+      "longCount": 1342,
+      "shortCount": 1760,
+      "turnover": 0.5134,
+      "returns": 0.1601,
+      "drawdown": 0.0231,
+      "margin": 0.000624,
+      "fitness": 1.57,
+      "sharpe": 2.81,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "kqnZ2JZK",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank((open - close) / close) * rank(ts_delta(volume, 5) / ts_mean(volume, 20))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-16T03:48:45-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:48:45-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 6124139,
+      "bookSize": 20000000,
+      "longCount": 1380,
+      "shortCount": 1690,
+      "turnover": 0.7121,
+      "returns": 0.1238,
+      "drawdown": 0.084,
+      "margin": 0.000348,
+      "sharpe": 1.68,
+      "fitness": 0.7,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.68
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.7
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.7121
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "limit": 0.7,
+          "value": 0.7121
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.73,
+          "value": 1.47
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4382995,
+      "bookSize": 20000000,
+      "longCount": 1377,
+      "shortCount": 1685,
+      "turnover": 0.7121,
+      "returns": 0.1111,
+      "drawdown": 0.084,
+      "margin": 0.000312,
+      "fitness": 0.55,
+      "sharpe": 1.4,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1741144,
+      "bookSize": 20000000,
+      "longCount": 1394,
+      "shortCount": 1708,
+      "turnover": 0.7122,
+      "returns": 0.1734,
+      "drawdown": 0.0228,
+      "margin": 0.000487,
+      "fitness": 1.92,
+      "sharpe": 3.89,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "0mAM0E7v",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(ts_delta(volume, 5) / ts_mean(volume, 20))",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-16T03:47:53-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:47:53-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 6139664,
+      "bookSize": 20000000,
+      "longCount": 1379,
+      "shortCount": 1691,
+      "turnover": 0.7159,
+      "returns": 0.1241,
+      "drawdown": 0.0843,
+      "margin": 0.000347,
+      "sharpe": 1.57,
+      "fitness": 0.65,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.57
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.65
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.7159
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "limit": 0.7,
+          "value": 0.7159
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.68,
+          "value": 1.33
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4332524,
+      "bookSize": 20000000,
+      "longCount": 1376,
+      "shortCount": 1686,
+      "turnover": 0.7162,
+      "returns": 0.1099,
+      "drawdown": 0.0843,
+      "margin": 0.000307,
+      "fitness": 0.51,
+      "sharpe": 1.29,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1807140,
+      "bookSize": 20000000,
+      "longCount": 1392,
+      "shortCount": 1710,
+      "turnover": 0.7144,
+      "returns": 0.18,
+      "drawdown": 0.0208,
+      "margin": 0.000504,
+      "fitness": 1.87,
+      "sharpe": 3.72,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "58Lko3MM",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns / ts_std_dev(returns, 20)) * rank(volume / ts_mean(volume, 20))",
+      "description": "Variant C: volatility-normalized 1-day reversal",
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-16T03:46:39-04:00",
+    "dateSubmitted": "2026-05-16T03:50:47-04:00",
+    "dateModified": "2026-05-16T03:47:47-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      },
+      {
+        "id": "REGULAR:REGULAR",
+        "name": "Regular Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "OS",
+    "status": "ACTIVE",
+    "is": {
+      "pnl": 7106116,
+      "bookSize": 20000000,
+      "longCount": 1388,
+      "shortCount": 1682,
+      "turnover": 0.6344,
+      "returns": 0.1436,
+      "drawdown": 0.0702,
+      "margin": 0.000453,
+      "sharpe": 2.11,
+      "fitness": 1.0,
+      "startDate": "2019-01-01",
+      "selfCorrelation": 0.6652,
+      "prodCorrelation": 0.0,
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.11
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.0
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.6344
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.6344
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.91,
+          "value": 1.73
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": {
+      "startDate": "2024-01-01",
+      "osISSharpeRatio": null,
+      "preCloseSharpeRatio": null,
+      "checks": [
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "IS_SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "OTHERS",
+          "result": "PENDING"
+        }
+      ]
+    },
+    "train": {
+      "pnl": 5052431,
+      "bookSize": 20000000,
+      "longCount": 1384,
+      "shortCount": 1678,
+      "turnover": 0.6351,
+      "returns": 0.1281,
+      "drawdown": 0.0702,
+      "margin": 0.000403,
+      "fitness": 0.79,
+      "sharpe": 1.76,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 2053686,
+      "bookSize": 20000000,
+      "longCount": 1403,
+      "shortCount": 1699,
+      "turnover": 0.6317,
+      "returns": 0.2046,
+      "drawdown": 0.0162,
+      "margin": 0.000648,
+      "fitness": 2.58,
+      "sharpe": 4.54,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": [
+      {
+        "id": "challenge",
+        "name": "Challenge"
+      },
+      {
+        "id": "IQC2026S1",
+        "name": "International Quant Championship 2026 Stage 1"
+      }
+    ],
+    "themes": [],
+    "pyramids": null,
+    "pyramidThemes": {
+      "effective": 0,
+      "pyramids": null
+    },
+    "team": {
+      "id": "P48N1kP",
+      "type": "IQC2026S1",
+      "name": "Quant Newbies",
+      "university": "National University of Singapore"
+    },
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "LLndAA1M",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-(close - vwap) / close) * rank(volume / ts_mean(volume, 20))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-16T03:45:52-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:45:53-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 6091272,
+      "bookSize": 20000000,
+      "longCount": 1406,
+      "shortCount": 1663,
+      "turnover": 0.6317,
+      "returns": 0.1231,
+      "drawdown": 0.0834,
+      "margin": 0.00039,
+      "sharpe": 2.04,
+      "fitness": 0.9,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.04
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.9
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.6317
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.6317
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.88,
+          "value": 1.5
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4559019,
+      "bookSize": 20000000,
+      "longCount": 1403,
+      "shortCount": 1658,
+      "turnover": 0.6315,
+      "returns": 0.1156,
+      "drawdown": 0.0834,
+      "margin": 0.000366,
+      "fitness": 0.77,
+      "sharpe": 1.79,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1532253,
+      "bookSize": 20000000,
+      "longCount": 1419,
+      "shortCount": 1682,
+      "turnover": 0.6322,
+      "returns": 0.1526,
+      "drawdown": 0.0142,
+      "margin": 0.000483,
+      "fitness": 1.86,
+      "sharpe": 3.78,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "mLqVM3np",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank((open - close) / (high - low)) * rank(volume / ts_mean(volume, 20))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-16T03:45:40-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-16T03:45:41-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 6546563,
+      "bookSize": 20000000,
+      "longCount": 1400,
+      "shortCount": 1668,
+      "turnover": 0.6239,
+      "returns": 0.1323,
+      "drawdown": 0.0625,
+      "margin": 0.000424,
+      "sharpe": 2.12,
+      "fitness": 0.98,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.12
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.98
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.6239
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.6239
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.92,
+          "value": 1.8
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4678406,
+      "bookSize": 20000000,
+      "longCount": 1396,
+      "shortCount": 1664,
+      "turnover": 0.624,
+      "returns": 0.1186,
+      "drawdown": 0.0625,
+      "margin": 0.00038,
+      "fitness": 0.77,
+      "sharpe": 1.77,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1868157,
+      "bookSize": 20000000,
+      "longCount": 1416,
+      "shortCount": 1683,
+      "turnover": 0.6237,
+      "returns": 0.1861,
+      "drawdown": 0.0139,
+      "margin": 0.000597,
+      "fitness": 2.49,
+      "sharpe": 4.56,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "e7nnbZgg",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 5,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P5Y"
+    },
+    "regular": {
+      "code": "# rank(ts_delta(close, 7)) * rank(ts_correlation(volume, close, 14))\n# rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14))\n\n# -1 * rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14)) #2nd try doing with decay=15\n# group_neutralize(rank(operating_income / (sharesout * close)), subindustry)\ngroup_neutralize(rank(operating_income / (sharesout * close)), subindustry)\n\n",
+      "description": "Volatility-Adjusted Trend (High Edge)\nThis measures the 7-day price delta, heavily weighted by how tightly volume correlates with the price over a two-week period. It ranks the strongest trends with the highest institutional backing.",
+      "operatorCount": 4
+    },
+    "dateCreated": "2026-05-15T03:54:13-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T05:19:11-04:00",
+    "name": "gemini3",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3692346,
+      "bookSize": 20000000,
+      "longCount": 1462,
+      "shortCount": 1505,
+      "turnover": 0.0294,
+      "returns": 0.0746,
+      "drawdown": 0.2963,
+      "margin": 0.005071,
+      "sharpe": 0.64,
+      "fitness": 0.49,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.64
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.49
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.0294
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.0294
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.28,
+          "value": 0.26
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 0,
+      "bookSize": 0,
+      "longCount": 0,
+      "shortCount": 0,
+      "turnover": 0.0,
+      "returns": 0.0,
+      "drawdown": 0.0,
+      "margin": 0.0,
+      "fitness": 0.0,
+      "sharpe": 0.0,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 3692346,
+      "bookSize": 20000000,
+      "longCount": 1462,
+      "shortCount": 1505,
+      "turnover": 0.0294,
+      "returns": 0.0746,
+      "drawdown": 0.2963,
+      "margin": 0.005071,
+      "fitness": 0.49,
+      "sharpe": 0.64,
+      "startDate": "2018-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "KPnnNZwN",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 5,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P5Y"
+    },
+    "regular": {
+      "code": "# -1 * group_neutralize(rank(ts_rank(close, 10)) * rank(ts_rank(volume, 10)), subindustry)\n# -1 * group_neutralize(rank(ts_rank(close, 20)) * rank(ts_rank(volume, 20)), sector)\n# -1 * group_neutralize(ts_mean(returns, 20), sector)\n\n# group_neutralize(-1 * ts_mean(returns, 5) / ts_std_dev(returns, 20), subindustry)\ngroup_neutralize(rank(-1 * ts_mean(returns, 5)) / ts_std_dev(returns, 20), subindustry)\n",
+      "description": "Cross-Sectional Mean Reversion (Safest)\nThis is a clean, neutralized mean-reversion alpha that looks at 10-day price trends confirmed by volume, stripped of subindustry noise. It almost always prints a solid Sharpe.",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:53:50-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T05:19:11-04:00",
+    "name": "gemini1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": "FUNDAMENTAL",
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -2188732,
+      "bookSize": 20000000,
+      "longCount": 1233,
+      "shortCount": 1837,
+      "turnover": 0.2271,
+      "returns": -0.0442,
+      "drawdown": 0.4141,
+      "margin": -0.00039,
+      "sharpe": -0.36,
+      "fitness": -0.16,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -0.36
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.16
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2271
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2271
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "FAIL",
+          "date": "2019-07-19",
+          "limit": 0.1,
+          "value": 0.278666
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": -0.16,
+          "value": 0.63
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 0,
+      "bookSize": 0,
+      "longCount": 0,
+      "shortCount": 0,
+      "turnover": 0.0,
+      "returns": 0.0,
+      "drawdown": 0.0,
+      "margin": 0.0,
+      "fitness": 0.0,
+      "sharpe": 0.0,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -2188732,
+      "bookSize": 20000000,
+      "longCount": 1233,
+      "shortCount": 1837,
+      "turnover": 0.2271,
+      "returns": -0.0442,
+      "drawdown": 0.4141,
+      "margin": -0.00039,
+      "fitness": -0.16,
+      "sharpe": -0.36,
+      "startDate": "2018-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "E5qqp8vG",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 5,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P5Y"
+    },
+    "regular": {
+      "code": "# -1 * rank(open - delay(close, 1))\n# -1 * rank(ts_delta(close, 1) + (open - close))\n# abandoning above alr \n# group_neutralize(operating_income / (sharesout * close), sector) # new\n# -1 * rank(ts_delta(close, 3)) * rank(ts_rank(volume, 20)) #decay=10, trunc=0.05\n# group_neutralize(rank(open - ts_delay(close, 1)) * -1 * rank(volume), subindustry) / ts_std_dev(returns, 20)\n\ngroup_neutralize(rank(-1 * ts_delta(close, 2)) * rank(volume), subindustry)\n",
+      "description": "Overnight Gap Fade (Low Correlation)\nSimple, brutal, and effective. It fades the overnight gap (open vs yesterday's close). Because it relies on overnight action rather than intraday, its correlation to the standard 101 Alphas is very low, making it highly likely to pass the correlation checks.",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:53:27-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:53:31-04:00",
+    "name": "gemini2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 5691952,
+      "bookSize": 20000000,
+      "longCount": 1407,
+      "shortCount": 1664,
+      "turnover": 0.3249,
+      "returns": 0.115,
+      "drawdown": 0.1054,
+      "margin": 0.000708,
+      "sharpe": 1.32,
+      "fitness": 0.79,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.32
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.79
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3249
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3249
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.57,
+          "value": 1.41
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 0,
+      "bookSize": 0,
+      "longCount": 0,
+      "shortCount": 0,
+      "turnover": 0.0,
+      "returns": 0.0,
+      "drawdown": 0.0,
+      "margin": 0.0,
+      "fitness": 0.0,
+      "sharpe": 0.0,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 5691952,
+      "bookSize": 20000000,
+      "longCount": 1407,
+      "shortCount": 1664,
+      "turnover": 0.3249,
+      "returns": 0.115,
+      "drawdown": 0.1054,
+      "margin": 0.000708,
+      "fitness": 0.79,
+      "sharpe": 1.32,
+      "startDate": "2018-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "78xxZOVQ",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 5,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P5Y"
+    },
+    "regular": {
+      "code": "# -1 * group_neutralize(rank(ts_rank(close, 10)) * rank(ts_rank(volume, 10)), subindustry)\n# -1 * group_neutralize(rank(ts_rank(close, 20)) * rank(ts_rank(volume, 20)), sector)\n# -1 * group_neutralize(ts_mean(returns, 20), sector)\n\ngroup_neutralize(-1 * ts_mean(returns, 5) / ts_std_dev(returns, 20), subindustry)\n",
+      "description": "Cross-Sectional Mean Reversion (Safest)\nThis is a clean, neutralized mean-reversion alpha that looks at 10-day price trends confirmed by volume, stripped of subindustry noise. It almost always prints a solid Sharpe.",
+      "operatorCount": 5
+    },
+    "dateCreated": "2026-05-15T03:44:36-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:44:46-04:00",
+    "name": "gemini1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": "FUNDAMENTAL",
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 5421404,
+      "bookSize": 20000000,
+      "longCount": 1541,
+      "shortCount": 1529,
+      "turnover": 0.3733,
+      "returns": 0.1096,
+      "drawdown": 0.2629,
+      "margin": 0.000587,
+      "sharpe": 0.66,
+      "fitness": 0.36,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.66
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.36
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3733
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3733
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "FAIL",
+          "date": "2019-07-23",
+          "limit": 0.1,
+          "value": 0.389105
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.29,
+          "value": 0.42
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 0,
+      "bookSize": 0,
+      "longCount": 0,
+      "shortCount": 0,
+      "turnover": 0.0,
+      "returns": 0.0,
+      "drawdown": 0.0,
+      "margin": 0.0,
+      "fitness": 0.0,
+      "sharpe": 0.0,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 5421404,
+      "bookSize": 20000000,
+      "longCount": 1541,
+      "shortCount": 1529,
+      "turnover": 0.3733,
+      "returns": 0.1096,
+      "drawdown": 0.2629,
+      "margin": 0.000587,
+      "fitness": 0.36,
+      "sharpe": 0.66,
+      "startDate": "2018-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "vR55j7xv",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 10,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P5Y"
+    },
+    "regular": {
+      "code": "# -1 * rank(open - delay(close, 1))\n# -1 * rank(ts_delta(close, 1) + (open - close))\n# abandoning above alr \n# group_neutralize(operating_income / (sharesout * close), sector) # new\n# -1 * rank(ts_delta(close, 3)) * rank(ts_rank(volume, 20)) #decay=10, trunc=0.05\ngroup_neutralize(rank(open - ts_delay(close, 1)) * -1 * rank(volume), subindustry) / ts_std_dev(returns, 20)\n\n",
+      "description": "Overnight Gap Fade (Low Correlation)\nSimple, brutal, and effective. It fades the overnight gap (open vs yesterday's close). Because it relies on overnight action rather than intraday, its correlation to the standard 101 Alphas is very low, making it highly likely to pass the correlation checks.",
+      "operatorCount": 9
+    },
+    "dateCreated": "2026-05-15T03:43:01-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:43:07-04:00",
+    "name": "gemini2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -2703201,
+      "bookSize": 20000000,
+      "longCount": 1535,
+      "shortCount": 1535,
+      "turnover": 0.2037,
+      "returns": -0.0546,
+      "drawdown": 0.3732,
+      "margin": -0.000536,
+      "sharpe": -0.62,
+      "fitness": -0.32,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -0.62
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.32
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2037
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2037
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "FAIL",
+          "date": "2019-07-17",
+          "limit": 0.1,
+          "value": 0.219592
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": -0.27,
+          "value": 0.41
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 0,
+      "bookSize": 0,
+      "longCount": 0,
+      "shortCount": 0,
+      "turnover": 0.0,
+      "returns": 0.0,
+      "drawdown": 0.0,
+      "margin": 0.0,
+      "fitness": 0.0,
+      "sharpe": 0.0,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -2703201,
+      "bookSize": 20000000,
+      "longCount": 1535,
+      "shortCount": 1535,
+      "turnover": 0.2037,
+      "returns": -0.0546,
+      "drawdown": 0.3732,
+      "margin": -0.000536,
+      "fitness": -0.32,
+      "sharpe": -0.62,
+      "startDate": "2018-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "3qEERo8z",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(-returns) * rank(ts_mean(volume, 5) / ts_mean(volume, 20)) * rank(1 / ts_std_dev(returns, 20))\nrank(-ts_delta(close, 10)) + rank(ts_mean(volume, 20) / ts_mean(volume, 120))\n",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:24:49-04:00",
+    "dateSubmitted": "2026-05-15T03:53:05-04:00",
+    "dateModified": "2026-05-15T03:24:49-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      },
+      {
+        "id": "REGULAR:REGULAR",
+        "name": "Regular Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "OS",
+    "status": "ACTIVE",
+    "is": {
+      "pnl": 4441463,
+      "bookSize": 20000000,
+      "longCount": 1498,
+      "shortCount": 1573,
+      "turnover": 0.1967,
+      "returns": 0.0898,
+      "drawdown": 0.0631,
+      "margin": 0.000913,
+      "sharpe": 1.5,
+      "fitness": 1.01,
+      "startDate": "2019-01-01",
+      "selfCorrelation": 0.6918,
+      "prodCorrelation": 0.0,
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.5
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.01
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1967
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1967
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.65,
+          "value": 0.93
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": {
+      "startDate": "2024-01-01",
+      "osISSharpeRatio": null,
+      "preCloseSharpeRatio": null,
+      "checks": [
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "IS_SHARPE",
+          "result": "PENDING"
+        },
+        {
+          "name": "OTHERS",
+          "result": "PENDING"
+        }
+      ]
+    },
+    "train": {
+      "pnl": 4205204,
+      "bookSize": 20000000,
+      "longCount": 1493,
+      "shortCount": 1569,
+      "turnover": 0.198,
+      "returns": 0.1066,
+      "drawdown": 0.0631,
+      "margin": 0.001077,
+      "fitness": 1.23,
+      "sharpe": 1.68,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 236259,
+      "bookSize": 20000000,
+      "longCount": 1517,
+      "shortCount": 1585,
+      "turnover": 0.1915,
+      "returns": 0.0235,
+      "drawdown": 0.0344,
+      "margin": 0.000246,
+      "fitness": 0.2,
+      "sharpe": 0.57,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": [
+      {
+        "id": "challenge",
+        "name": "Challenge"
+      },
+      {
+        "id": "IQC2026S1",
+        "name": "International Quant Championship 2026 Stage 1"
+      }
+    ],
+    "themes": [],
+    "pyramids": null,
+    "pyramidThemes": {
+      "effective": 0,
+      "pyramids": null
+    },
+    "team": {
+      "id": "P48N1kP",
+      "type": "IQC2026S1",
+      "name": "Quant Newbies",
+      "university": "National University of Singapore"
+    },
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "omnnlY76",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(-ts_delta(close, 5)) * rank(ts_rank(volume, 20))\nrank((-ts_delta(close, 10)) / ts_std_dev(close, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 10
+    },
+    "dateCreated": "2026-05-15T03:23:25-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:23:25-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3801211,
+      "bookSize": 20000000,
+      "longCount": 1292,
+      "shortCount": 1778,
+      "turnover": 0.2188,
+      "returns": 0.0768,
+      "drawdown": 0.0641,
+      "margin": 0.000702,
+      "sharpe": 1.31,
+      "fitness": 0.78,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.31
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.78
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2188
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2188
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.57,
+          "value": 0.98
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3747155,
+      "bookSize": 20000000,
+      "longCount": 1288,
+      "shortCount": 1774,
+      "turnover": 0.2192,
+      "returns": 0.095,
+      "drawdown": 0.0641,
+      "margin": 0.000867,
+      "fitness": 1.0,
+      "sharpe": 1.52,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 54055,
+      "bookSize": 20000000,
+      "longCount": 1309,
+      "shortCount": 1793,
+      "turnover": 0.2169,
+      "returns": 0.0054,
+      "drawdown": 0.0403,
+      "margin": 5e-05,
+      "fitness": 0.02,
+      "sharpe": 0.13,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "O0nnZbgR",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(-ts_delta(close, 5)) * rank(1 / ts_std_dev(returns, 20))\nrank(ts_mean(vwap - close, 10)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:23:08-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:23:08-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3485328,
+      "bookSize": 20000000,
+      "longCount": 1295,
+      "shortCount": 1775,
+      "turnover": 0.199,
+      "returns": 0.0704,
+      "drawdown": 0.0546,
+      "margin": 0.000708,
+      "sharpe": 1.45,
+      "fitness": 0.86,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.45
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.86
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.199
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.199
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.63,
+          "value": 1.09
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3629055,
+      "bookSize": 20000000,
+      "longCount": 1291,
+      "shortCount": 1771,
+      "turnover": 0.1995,
+      "returns": 0.092,
+      "drawdown": 0.0546,
+      "margin": 0.000923,
+      "fitness": 1.23,
+      "sharpe": 1.81,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -143726,
+      "bookSize": 20000000,
+      "longCount": 1314,
+      "shortCount": 1789,
+      "turnover": 0.197,
+      "returns": -0.0143,
+      "drawdown": 0.053,
+      "margin": -0.000145,
+      "fitness": -0.1,
+      "sharpe": -0.38,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "qMnnlM9K",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank((vwap - close) / ts_std_dev(returns, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 60))\nrank(-ts_mean(returns, 10)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:21:04-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:21:05-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3695912,
+      "bookSize": 20000000,
+      "longCount": 1273,
+      "shortCount": 1797,
+      "turnover": 0.1999,
+      "returns": 0.0747,
+      "drawdown": 0.0777,
+      "margin": 0.000747,
+      "sharpe": 1.06,
+      "fitness": 0.65,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.06
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.65
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1999
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1999
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.46,
+          "value": 0.67
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3806326,
+      "bookSize": 20000000,
+      "longCount": 1270,
+      "shortCount": 1792,
+      "turnover": 0.2008,
+      "returns": 0.0965,
+      "drawdown": 0.0777,
+      "margin": 0.000961,
+      "fitness": 0.91,
+      "sharpe": 1.31,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -110414,
+      "bookSize": 20000000,
+      "longCount": 1287,
+      "shortCount": 1815,
+      "turnover": 0.1961,
+      "returns": -0.011,
+      "drawdown": 0.0538,
+      "margin": -0.000112,
+      "fitness": -0.05,
+      "sharpe": -0.21,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "QPnna6zW",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(-ts_delta(close, 10)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))\nrank(-ts_delta(close, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:20:00-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:20:01-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3828386,
+      "bookSize": 20000000,
+      "longCount": 1266,
+      "shortCount": 1796,
+      "turnover": 0.1462,
+      "returns": 0.0774,
+      "drawdown": 0.0594,
+      "margin": 0.001059,
+      "sharpe": 1.25,
+      "fitness": 0.91,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.25
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.91
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1462
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1462
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.54,
+          "value": 0.83
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3677917,
+      "bookSize": 20000000,
+      "longCount": 1261,
+      "shortCount": 1791,
+      "turnover": 0.1472,
+      "returns": 0.0933,
+      "drawdown": 0.0594,
+      "margin": 0.001267,
+      "fitness": 1.12,
+      "sharpe": 1.41,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 150469,
+      "bookSize": 20000000,
+      "longCount": 1286,
+      "shortCount": 1813,
+      "turnover": 0.142,
+      "returns": 0.015,
+      "drawdown": 0.055,
+      "margin": 0.000211,
+      "fitness": 0.12,
+      "sharpe": 0.36,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "e7nnOELp",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 10,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# -1 * rank(open - delay(close, 1))\n# -1 * rank(ts_delta(close, 1) + (open - close))\n# abandoning above alr \n# group_neutralize(operating_income / (sharesout * close), sector) # new\n-1 * rank(ts_delta(close, 3)) * rank(ts_rank(volume, 20)) #decay=10, trunc=0.05\n",
+      "description": "Overnight Gap Fade (Low Correlation)\nSimple, brutal, and effective. It fades the overnight gap (open vs yesterday's close). Because it relies on overnight action rather than intraday, its correlation to the standard 101 Alphas is very low, making it highly likely to pass the correlation checks.",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:19:57-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:20:06-04:00",
+    "name": "gemini2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3974743,
+      "bookSize": 20000000,
+      "longCount": 1685,
+      "shortCount": 1386,
+      "turnover": 0.3502,
+      "returns": 0.0803,
+      "drawdown": 0.102,
+      "margin": 0.000459,
+      "sharpe": 1.18,
+      "fitness": 0.57,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.18
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.57
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3502
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3502
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.51,
+          "value": 0.67
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3311948,
+      "bookSize": 20000000,
+      "longCount": 1680,
+      "shortCount": 1383,
+      "turnover": 0.3516,
+      "returns": 0.084,
+      "drawdown": 0.102,
+      "margin": 0.000478,
+      "fitness": 0.57,
+      "sharpe": 1.16,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 662795,
+      "bookSize": 20000000,
+      "longCount": 1703,
+      "shortCount": 1401,
+      "turnover": 0.345,
+      "returns": 0.066,
+      "drawdown": 0.029,
+      "margin": 0.000383,
+      "fitness": 0.6,
+      "sharpe": 1.37,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "qMnnAXQO",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 15,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(ts_delta(close, 7)) * rank(ts_correlation(volume, close, 14))\n# rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14))\n\n-1 * rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14)) #2nd try doing with decay=15\n",
+      "description": "Volatility-Adjusted Trend (High Edge)\nThis measures the 7-day price delta, heavily weighted by how tightly volume correlates with the price over a two-week period. It ranks the strongest trends with the highest institutional backing.",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:17:50-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:18:00-04:00",
+    "name": "gemini3",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3814697,
+      "bookSize": 20000000,
+      "longCount": 1679,
+      "shortCount": 1392,
+      "turnover": 0.1738,
+      "returns": 0.0771,
+      "drawdown": 0.0462,
+      "margin": 0.000887,
+      "sharpe": 1.2,
+      "fitness": 0.8,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.2
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.8
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1738
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1738
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.52,
+          "value": 0.48
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3139610,
+      "bookSize": 20000000,
+      "longCount": 1672,
+      "shortCount": 1390,
+      "turnover": 0.1746,
+      "returns": 0.0796,
+      "drawdown": 0.0462,
+      "margin": 0.000912,
+      "fitness": 0.78,
+      "sharpe": 1.16,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 675087,
+      "bookSize": 20000000,
+      "longCount": 1703,
+      "shortCount": 1400,
+      "turnover": 0.1705,
+      "returns": 0.0672,
+      "drawdown": 0.0183,
+      "margin": 0.000789,
+      "fitness": 0.97,
+      "sharpe": 1.54,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "QPnnalR5",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# -1 * group_neutralize(rank(ts_rank(close, 10)) * rank(ts_rank(volume, 10)), subindustry)\n# -1 * group_neutralize(rank(ts_rank(close, 20)) * rank(ts_rank(volume, 20)), sector)\n-1 * group_neutralize(ts_mean(returns, 20), sector)\n",
+      "description": "Cross-Sectional Mean Reversion (Safest)\nThis is a clean, neutralized mean-reversion alpha that looks at 10-day price trends confirmed by volume, stripped of subindustry noise. It almost always prints a solid Sharpe.",
+      "operatorCount": 3
+    },
+    "dateCreated": "2026-05-15T03:17:08-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:19:21-04:00",
+    "name": "gemini1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": "FUNDAMENTAL",
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 8948916,
+      "bookSize": 20000000,
+      "longCount": 1563,
+      "shortCount": 1508,
+      "turnover": 0.1847,
+      "returns": 0.1809,
+      "drawdown": 0.2136,
+      "margin": 0.001959,
+      "sharpe": 1.16,
+      "fitness": 1.15,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.16
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.15
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1847
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1847
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.5,
+          "value": 1.07
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 7230976,
+      "bookSize": 20000000,
+      "longCount": 1558,
+      "shortCount": 1505,
+      "turnover": 0.1858,
+      "returns": 0.1833,
+      "drawdown": 0.2136,
+      "margin": 0.001973,
+      "fitness": 1.13,
+      "sharpe": 1.14,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1717940,
+      "bookSize": 20000000,
+      "longCount": 1585,
+      "shortCount": 1520,
+      "turnover": 0.18,
+      "returns": 0.1711,
+      "drawdown": 0.0821,
+      "margin": 0.001901,
+      "fitness": 1.22,
+      "sharpe": 1.25,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "Grnnw1QG",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(ts_mean(volume, 5) / ts_mean(volume, 20)) * rank(1 / ts_std_dev(returns, 20))",
+      "description": null,
+      "operatorCount": 11
+    },
+    "dateCreated": "2026-05-15T03:15:30-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:15:31-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3236810,
+      "bookSize": 20000000,
+      "longCount": 1294,
+      "shortCount": 1777,
+      "turnover": 0.3808,
+      "returns": 0.0654,
+      "drawdown": 0.264,
+      "margin": 0.000344,
+      "sharpe": 0.65,
+      "fitness": 0.27,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.65
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.27
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3808
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3808
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.28,
+          "value": 0.4
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3067640,
+      "bookSize": 20000000,
+      "longCount": 1291,
+      "shortCount": 1771,
+      "turnover": 0.3826,
+      "returns": 0.0778,
+      "drawdown": 0.264,
+      "margin": 0.000407,
+      "fitness": 0.34,
+      "sharpe": 0.75,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 169170,
+      "bookSize": 20000000,
+      "longCount": 1303,
+      "shortCount": 1799,
+      "turnover": 0.3738,
+      "returns": 0.0168,
+      "drawdown": 0.0702,
+      "margin": 9e-05,
+      "fitness": 0.04,
+      "sharpe": 0.2,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "RRNNrlze",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(close, 5)) * rank(1 / ts_std_dev(returns, 20))\n",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-15T03:13:50-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:13:51-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3084451,
+      "bookSize": 20000000,
+      "longCount": 1340,
+      "shortCount": 1730,
+      "turnover": 0.2901,
+      "returns": 0.0623,
+      "drawdown": 0.253,
+      "margin": 0.00043,
+      "sharpe": 0.56,
+      "fitness": 0.26,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.56
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.26
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2901
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2901
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.24,
+          "value": 0.45
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3101570,
+      "bookSize": 20000000,
+      "longCount": 1339,
+      "shortCount": 1723,
+      "turnover": 0.2924,
+      "returns": 0.0786,
+      "drawdown": 0.253,
+      "margin": 0.000538,
+      "fitness": 0.35,
+      "sharpe": 0.68,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -17120,
+      "bookSize": 20000000,
+      "longCount": 1345,
+      "shortCount": 1758,
+      "turnover": 0.2808,
+      "returns": -0.0017,
+      "drawdown": 0.0851,
+      "margin": -1.2e-05,
+      "fitness": -0.0,
+      "sharpe": -0.02,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "vR55mZ8r",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# -1 * rank(open - delay(close, 1))\n# -1 * rank(ts_delta(close, 1) + (open - close))\n# abandoning above alr \ngroup_neutralize(operating_income / (sharesout * close), sector) # new",
+      "description": "Overnight Gap Fade (Low Correlation)\nSimple, brutal, and effective. It fades the overnight gap (open vs yesterday's close). Because it relies on overnight action rather than intraday, its correlation to the standard 101 Alphas is very low, making it highly likely to pass the correlation checks.",
+      "operatorCount": 3
+    },
+    "dateCreated": "2026-05-15T03:13:38-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:13:44-04:00",
+    "name": "gemini2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 1945087,
+      "bookSize": 20000000,
+      "longCount": 1497,
+      "shortCount": 1470,
+      "turnover": 0.0459,
+      "returns": 0.0393,
+      "drawdown": 0.3552,
+      "margin": 0.001714,
+      "sharpe": 0.29,
+      "fitness": 0.16,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 0.29
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.16
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.0459
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.0459
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": 0.13,
+          "value": -0.01
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 1346367,
+      "bookSize": 20000000,
+      "longCount": 1480,
+      "shortCount": 1471,
+      "turnover": 0.0463,
+      "returns": 0.0341,
+      "drawdown": 0.3552,
+      "margin": 0.001473,
+      "fitness": 0.14,
+      "sharpe": 0.26,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 598720,
+      "bookSize": 20000000,
+      "longCount": 1564,
+      "shortCount": 1465,
+      "turnover": 0.044,
+      "returns": 0.0596,
+      "drawdown": 0.1452,
+      "margin": 0.002708,
+      "fitness": 0.28,
+      "sharpe": 0.4,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "QPnnQ7mM",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(ts_delta(close, 7)) * rank(ts_correlation(volume, close, 14))\n# rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14))\n\n-1 * rank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14))\n",
+      "description": "Volatility-Adjusted Trend (High Edge)\nThis measures the 7-day price delta, heavily weighted by how tightly volume correlates with the price over a two-week period. It ranks the strongest trends with the highest institutional backing.",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:12:40-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:12:45-04:00",
+    "name": "gemini3",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4658828,
+      "bookSize": 20000000,
+      "longCount": 1744,
+      "shortCount": 1327,
+      "turnover": 0.3004,
+      "returns": 0.0942,
+      "drawdown": 0.0407,
+      "margin": 0.000627,
+      "sharpe": 1.44,
+      "fitness": 0.81,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.44
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.81
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3004
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3004
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.62,
+          "value": 0.65
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3903994,
+      "bookSize": 20000000,
+      "longCount": 1738,
+      "shortCount": 1324,
+      "turnover": 0.3015,
+      "returns": 0.099,
+      "drawdown": 0.0407,
+      "margin": 0.000657,
+      "fitness": 0.81,
+      "sharpe": 1.42,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 754834,
+      "bookSize": 20000000,
+      "longCount": 1765,
+      "shortCount": 1338,
+      "turnover": 0.2962,
+      "returns": 0.0752,
+      "drawdown": 0.0225,
+      "margin": 0.000508,
+      "fitness": 0.84,
+      "sharpe": 1.67,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "omnnYvJJ",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(close, 5)) * rank(ts_rank(volume, 20))",
+      "description": null,
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:11:18-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:11:18-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 5094714,
+      "bookSize": 20000000,
+      "longCount": 1328,
+      "shortCount": 1743,
+      "turnover": 0.4802,
+      "returns": 0.103,
+      "drawdown": 0.0848,
+      "margin": 0.000429,
+      "sharpe": 1.46,
+      "fitness": 0.68,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.46
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.68
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.4802
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.4802
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.63,
+          "value": 1.14
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4122544,
+      "bookSize": 20000000,
+      "longCount": 1324,
+      "shortCount": 1738,
+      "turnover": 0.4811,
+      "returns": 0.1045,
+      "drawdown": 0.0848,
+      "margin": 0.000434,
+      "fitness": 0.65,
+      "sharpe": 1.39,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 972170,
+      "bookSize": 20000000,
+      "longCount": 1342,
+      "shortCount": 1762,
+      "turnover": 0.4767,
+      "returns": 0.0968,
+      "drawdown": 0.0426,
+      "margin": 0.000406,
+      "fitness": 0.91,
+      "sharpe": 2.01,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "qMnnXvWP",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(close, 10)) * rank(ts_mean(volume, 20) / ts_mean(volume, 120))",
+      "description": null,
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:11:09-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:11:09-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4333415,
+      "bookSize": 20000000,
+      "longCount": 1292,
+      "shortCount": 1779,
+      "turnover": 0.1997,
+      "returns": 0.0876,
+      "drawdown": 0.0642,
+      "margin": 0.000877,
+      "sharpe": 1.49,
+      "fitness": 0.99,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.49
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.99
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.1997
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.1997
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.65,
+          "value": 0.92
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4187904,
+      "bookSize": 20000000,
+      "longCount": 1287,
+      "shortCount": 1775,
+      "turnover": 0.2008,
+      "returns": 0.1062,
+      "drawdown": 0.0642,
+      "margin": 0.001058,
+      "fitness": 1.24,
+      "sharpe": 1.7,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 145511,
+      "bookSize": 20000000,
+      "longCount": 1309,
+      "shortCount": 1793,
+      "turnover": 0.1953,
+      "returns": 0.0145,
+      "drawdown": 0.0387,
+      "margin": 0.000148,
+      "fitness": 0.1,
+      "sharpe": 0.36,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "YPNNAL0o",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank((vwap - close) / ts_std_dev(returns, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 60))",
+      "description": null,
+      "operatorCount": 9
+    },
+    "dateCreated": "2026-05-15T03:09:49-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:09:49-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 2810631,
+      "bookSize": 20000000,
+      "longCount": 1418,
+      "shortCount": 1650,
+      "turnover": 0.4075,
+      "returns": 0.0568,
+      "drawdown": 0.0765,
+      "margin": 0.000279,
+      "sharpe": 1.27,
+      "fitness": 0.47,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.27
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.47
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.4075
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.4075
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.55,
+          "value": 1.42
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 2504274,
+      "bookSize": 20000000,
+      "longCount": 1414,
+      "shortCount": 1646,
+      "turnover": 0.4076,
+      "returns": 0.0635,
+      "drawdown": 0.0765,
+      "margin": 0.000312,
+      "fitness": 0.54,
+      "sharpe": 1.36,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 306357,
+      "bookSize": 20000000,
+      "longCount": 1434,
+      "shortCount": 1667,
+      "turnover": 0.4075,
+      "returns": 0.0305,
+      "drawdown": 0.0459,
+      "margin": 0.00015,
+      "fitness": 0.23,
+      "sharpe": 0.84,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "1YooJR8J",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(-ts_delta(close, 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 60))\nrank((-ts_delta(close, 5)) / ts_std_dev(returns, 20)) * rank(ts_mean(volume, 20) / ts_mean(volume, 60))",
+      "description": "volume-confirmed mean reversion",
+      "operatorCount": 10
+    },
+    "dateCreated": "2026-05-15T03:08:52-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:08:56-04:00",
+    "name": "codex1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4065360,
+      "bookSize": 20000000,
+      "longCount": 1331,
+      "shortCount": 1739,
+      "turnover": 0.2777,
+      "returns": 0.0822,
+      "drawdown": 0.0904,
+      "margin": 0.000592,
+      "sharpe": 1.49,
+      "fitness": 0.81,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.49
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.81
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2777
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2777
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.65,
+          "value": 1.3
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3788537,
+      "bookSize": 20000000,
+      "longCount": 1327,
+      "shortCount": 1735,
+      "turnover": 0.2784,
+      "returns": 0.0961,
+      "drawdown": 0.0904,
+      "margin": 0.00069,
+      "fitness": 0.97,
+      "sharpe": 1.65,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 276823,
+      "bookSize": 20000000,
+      "longCount": 1348,
+      "shortCount": 1755,
+      "turnover": 0.2748,
+      "returns": 0.0276,
+      "drawdown": 0.05,
+      "margin": 0.000201,
+      "fitness": 0.21,
+      "sharpe": 0.65,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "le77rq3x",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# rank(ts_delta(close, 7)) * rank(ts_correlation(volume, close, 14))\nrank(ts_delta(close, 7)) * rank(ts_corr(volume, close, 14))\n",
+      "description": "Volatility-Adjusted Trend (High Edge)\nThis measures the 7-day price delta, heavily weighted by how tightly volume correlates with the price over a two-week period. It ranks the strongest trends with the highest institutional backing.",
+      "operatorCount": 5
+    },
+    "dateCreated": "2026-05-15T03:04:24-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:04:31-04:00",
+    "name": "gemini3",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": -4658899,
+      "bookSize": 20000000,
+      "longCount": 1327,
+      "shortCount": 1744,
+      "turnover": 0.3004,
+      "returns": -0.0942,
+      "drawdown": 0.4834,
+      "margin": -0.000627,
+      "sharpe": -1.44,
+      "fitness": -0.81,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": -1.44
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": -0.81
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.3004
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.3004
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "FAIL",
+          "limit": -0.62,
+          "value": -0.65
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": -3903934,
+      "bookSize": 20000000,
+      "longCount": 1324,
+      "shortCount": 1738,
+      "turnover": 0.3015,
+      "returns": -0.099,
+      "drawdown": 0.4272,
+      "margin": -0.000657,
+      "fitness": -0.81,
+      "sharpe": -1.42,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": -754965,
+      "bookSize": 20000000,
+      "longCount": 1338,
+      "shortCount": 1765,
+      "turnover": 0.2962,
+      "returns": -0.0752,
+      "drawdown": 0.0763,
+      "margin": -0.000508,
+      "fitness": -0.84,
+      "sharpe": -1.67,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "rKbbbqYj",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# -1 * group_neutralize(rank(ts_rank(close, 10)) * rank(ts_rank(volume, 10)), subindustry)\n-1 * group_neutralize(rank(ts_rank(close, 20)) * rank(ts_rank(volume, 20)), sector)",
+      "description": "Cross-Sectional Mean Reversion (Safest)\nThis is a clean, neutralized mean-reversion alpha that looks at 10-day price trends confirmed by volume, stripped of subindustry noise. It almost always prints a solid Sharpe.",
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-15T03:03:27-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:03:57-04:00",
+    "name": "gemini1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4194998,
+      "bookSize": 20000000,
+      "longCount": 1767,
+      "shortCount": 1304,
+      "turnover": 0.4434,
+      "returns": 0.0848,
+      "drawdown": 0.1275,
+      "margin": 0.000382,
+      "sharpe": 1.08,
+      "fitness": 0.47,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "FAIL",
+          "limit": 1.25,
+          "value": 1.08
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.47
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.4434
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.4434
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.47,
+          "value": 0.57
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3347043,
+      "bookSize": 20000000,
+      "longCount": 1761,
+      "shortCount": 1302,
+      "turnover": 0.4438,
+      "returns": 0.0849,
+      "drawdown": 0.1275,
+      "margin": 0.000382,
+      "fitness": 0.45,
+      "sharpe": 1.02,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 847955,
+      "bookSize": 20000000,
+      "longCount": 1790,
+      "shortCount": 1315,
+      "turnover": 0.4421,
+      "returns": 0.0845,
+      "drawdown": 0.0306,
+      "margin": 0.000382,
+      "fitness": 0.67,
+      "sharpe": 1.54,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "Jjnnnkl2",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.05,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "# -1 * rank(open - delay(close, 1))\n-1 * rank(ts_delta(close, 1) + (open - close))\n",
+      "description": "Overnight Gap Fade (Low Correlation)\nSimple, brutal, and effective. It fades the overnight gap (open vs yesterday's close). Because it relies on overnight action rather than intraday, its correlation to the standard 101 Alphas is very low, making it highly likely to pass the correlation checks.",
+      "operatorCount": 5
+    },
+    "dateCreated": "2026-05-15T03:03:06-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:03:18-04:00",
+    "name": "gemini2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3889708,
+      "bookSize": 20000000,
+      "longCount": 1558,
+      "shortCount": 1513,
+      "turnover": 0.8287,
+      "returns": 0.0786,
+      "drawdown": 0.0922,
+      "margin": 0.00019,
+      "sharpe": 1.3,
+      "fitness": 0.4,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.3
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.4
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.8287
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "limit": 0.7,
+          "value": 0.8287
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.56,
+          "value": 0.71
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3200829,
+      "bookSize": 20000000,
+      "longCount": 1555,
+      "shortCount": 1507,
+      "turnover": 0.8267,
+      "returns": 0.0812,
+      "drawdown": 0.0922,
+      "margin": 0.000196,
+      "fitness": 0.41,
+      "sharpe": 1.3,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 688879,
+      "bookSize": 20000000,
+      "longCount": 1567,
+      "shortCount": 1537,
+      "turnover": 0.8364,
+      "returns": 0.0686,
+      "drawdown": 0.0472,
+      "margin": 0.000164,
+      "fitness": 0.38,
+      "sharpe": 1.32,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "YPNNN0VR",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(vwap - close) * rank(ts_mean(volume, 10) / ts_mean(volume, 60))\n",
+      "description": "price vs VWAP reversion",
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-15T03:01:03-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:01:14-04:00",
+    "name": "codex3",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 3992956,
+      "bookSize": 20000000,
+      "longCount": 1405,
+      "shortCount": 1664,
+      "turnover": 0.4331,
+      "returns": 0.0807,
+      "drawdown": 0.0603,
+      "margin": 0.000373,
+      "sharpe": 1.73,
+      "fitness": 0.75,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.73
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.75
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.4331
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.4331
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.75,
+          "value": 1.52
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 3126485,
+      "bookSize": 20000000,
+      "longCount": 1401,
+      "shortCount": 1659,
+      "turnover": 0.4325,
+      "returns": 0.0793,
+      "drawdown": 0.0603,
+      "margin": 0.000367,
+      "fitness": 0.69,
+      "sharpe": 1.62,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 866470,
+      "bookSize": 20000000,
+      "longCount": 1421,
+      "shortCount": 1680,
+      "turnover": 0.4356,
+      "returns": 0.0863,
+      "drawdown": 0.0373,
+      "margin": 0.000396,
+      "fitness": 1.01,
+      "sharpe": 2.28,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "vR555mO3",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns) * rank(volume / ts_mean(volume, 20))",
+      "description": "short-term reversal, avoids illiquid names",
+      "operatorCount": 6
+    },
+    "dateCreated": "2026-05-15T03:00:44-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:00:50-04:00",
+    "name": "codex2",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "AVERAGE",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 7708211,
+      "bookSize": 20000000,
+      "longCount": 1398,
+      "shortCount": 1672,
+      "turnover": 0.6306,
+      "returns": 0.1558,
+      "drawdown": 0.0617,
+      "margin": 0.000494,
+      "sharpe": 2.03,
+      "fitness": 1.01,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 2.03
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "PASS",
+          "limit": 1.0,
+          "value": 1.01
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.6306
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.6306
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.88,
+          "value": 1.68
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 5631319,
+      "bookSize": 20000000,
+      "longCount": 1395,
+      "shortCount": 1667,
+      "turnover": 0.6311,
+      "returns": 0.1428,
+      "drawdown": 0.0617,
+      "margin": 0.000453,
+      "fitness": 0.82,
+      "sharpe": 1.73,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 2076893,
+      "bookSize": 20000000,
+      "longCount": 1413,
+      "shortCount": 1690,
+      "turnover": 0.6288,
+      "returns": 0.2069,
+      "drawdown": 0.0182,
+      "margin": 0.000658,
+      "fitness": 2.4,
+      "sharpe": 4.19,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "e7nnnnlN",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-ts_delta(close, 5)) * rank(ts_mean(volume, 20) / ts_mean(volume, 60))",
+      "description": "volume-confirmed mean reversion",
+      "operatorCount": 8
+    },
+    "dateCreated": "2026-05-15T03:00:23-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T03:00:36-04:00",
+    "name": "codex1",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 4569853,
+      "bookSize": 20000000,
+      "longCount": 1319,
+      "shortCount": 1751,
+      "turnover": 0.2809,
+      "returns": 0.0924,
+      "drawdown": 0.0657,
+      "margin": 0.000658,
+      "sharpe": 1.63,
+      "fitness": 0.93,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.63
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.93
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.2809
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.2809
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.71,
+          "value": 1.34
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4253726,
+      "bookSize": 20000000,
+      "longCount": 1315,
+      "shortCount": 1747,
+      "turnover": 0.2815,
+      "returns": 0.1079,
+      "drawdown": 0.0657,
+      "margin": 0.000766,
+      "fitness": 1.11,
+      "sharpe": 1.8,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 316127,
+      "bookSize": 20000000,
+      "longCount": 1336,
+      "shortCount": 1766,
+      "turnover": 0.2783,
+      "returns": 0.0315,
+      "drawdown": 0.0523,
+      "margin": 0.000226,
+      "fitness": 0.26,
+      "sharpe": 0.76,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "O0nnbM3p",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "-1 * group_neutralize(rank(ts_rank(close, 10)) * rank(ts_rank(volume, 10)), subindustry)",
+      "description": null,
+      "operatorCount": 7
+    },
+    "dateCreated": "2026-05-15T02:56:57-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-05-15T02:57:03-04:00",
+    "name": "1stAl",
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 5183661,
+      "bookSize": 20000000,
+      "longCount": 1744,
+      "shortCount": 1328,
+      "turnover": 0.5302,
+      "returns": 0.1048,
+      "drawdown": 0.0909,
+      "margin": 0.000395,
+      "sharpe": 1.43,
+      "fitness": 0.64,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.43
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.64
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.5302
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "PASS",
+          "limit": 0.7,
+          "value": 0.5302
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.62,
+          "value": 0.89
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 4134179,
+      "bookSize": 20000000,
+      "longCount": 1738,
+      "shortCount": 1324,
+      "turnover": 0.531,
+      "returns": 0.1048,
+      "drawdown": 0.0909,
+      "margin": 0.000395,
+      "fitness": 0.6,
+      "sharpe": 1.34,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 1049482,
+      "bookSize": 20000000,
+      "longCount": 1764,
+      "shortCount": 1340,
+      "turnover": 0.5267,
+      "returns": 0.1045,
+      "drawdown": 0.0228,
+      "margin": 0.000397,
+      "fitness": 0.91,
+      "sharpe": 2.05,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "xAz5WEEq",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "rank(-returns)",
+      "description": null,
+      "operatorCount": 2
+    },
+    "dateCreated": "2026-04-06T12:24:45-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-04-06T12:24:46-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 9668257,
+      "bookSize": 20000000,
+      "longCount": 1536,
+      "shortCount": 1535,
+      "turnover": 0.8439,
+      "returns": 0.1954,
+      "drawdown": 0.0796,
+      "margin": 0.000463,
+      "sharpe": 1.72,
+      "fitness": 0.83,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.72
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.83
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.8439
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "limit": 0.7,
+          "value": 0.8439
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.74,
+          "value": 1.38
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 6967057,
+      "bookSize": 20000000,
+      "longCount": 1532,
+      "shortCount": 1530,
+      "turnover": 0.8426,
+      "returns": 0.1766,
+      "drawdown": 0.0796,
+      "margin": 0.000419,
+      "fitness": 0.66,
+      "sharpe": 1.45,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 2701201,
+      "bookSize": 20000000,
+      "longCount": 1552,
+      "shortCount": 1552,
+      "turnover": 0.8494,
+      "returns": 0.269,
+      "drawdown": 0.0273,
+      "margin": 0.000634,
+      "fitness": 2.04,
+      "sharpe": 3.62,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  },
+  {
+    "id": "kqm9vR98",
+    "type": "REGULAR",
+    "author": "SS82833",
+    "settings": {
+      "instrumentType": "EQUITY",
+      "region": "USA",
+      "universe": "TOP3000",
+      "delay": 1,
+      "decay": 4,
+      "neutralization": "SUBINDUSTRY",
+      "truncation": 0.08,
+      "pasteurization": "ON",
+      "unitHandling": "VERIFY",
+      "nanHandling": "OFF",
+      "maxTrade": "OFF",
+      "maxPosition": "OFF",
+      "language": "FASTEXPR",
+      "visualization": false,
+      "startDate": "2019-01-01",
+      "endDate": "2023-12-31",
+      "testPeriod": "P1Y"
+    },
+    "regular": {
+      "code": "-returns",
+      "description": null,
+      "operatorCount": 1
+    },
+    "dateCreated": "2026-04-06T11:47:38-04:00",
+    "dateSubmitted": null,
+    "dateModified": "2026-04-06T11:47:38-04:00",
+    "name": null,
+    "favorite": false,
+    "hidden": false,
+    "color": null,
+    "category": null,
+    "tags": [],
+    "classifications": [
+      {
+        "id": "DATA_USAGE:SINGLE_DATA_SET",
+        "name": "Single Data Set Alpha"
+      }
+    ],
+    "grade": "INFERIOR",
+    "stage": "IS",
+    "status": "UNSUBMITTED",
+    "is": {
+      "pnl": 11934201,
+      "bookSize": 20000000,
+      "longCount": 1558,
+      "shortCount": 1513,
+      "turnover": 0.8183,
+      "returns": 0.2412,
+      "drawdown": 0.1577,
+      "margin": 0.00059,
+      "sharpe": 1.44,
+      "fitness": 0.78,
+      "startDate": "2019-01-01",
+      "checks": [
+        {
+          "name": "LOW_SHARPE",
+          "result": "PASS",
+          "limit": 1.25,
+          "value": 1.44
+        },
+        {
+          "name": "LOW_FITNESS",
+          "result": "FAIL",
+          "limit": 1.0,
+          "value": 0.78
+        },
+        {
+          "name": "LOW_TURNOVER",
+          "result": "PASS",
+          "limit": 0.01,
+          "value": 0.8183
+        },
+        {
+          "name": "HIGH_TURNOVER",
+          "result": "FAIL",
+          "limit": 0.7,
+          "value": 0.8183
+        },
+        {
+          "name": "CONCENTRATED_WEIGHT",
+          "result": "PASS"
+        },
+        {
+          "name": "LOW_SUB_UNIVERSE_SHARPE",
+          "result": "PASS",
+          "limit": 0.62,
+          "value": 1.0
+        },
+        {
+          "name": "SELF_CORRELATION",
+          "result": "PENDING"
+        },
+        {
+          "name": "MATCHES_COMPETITION",
+          "result": "PASS",
+          "competitions": [
+            {
+              "id": "challenge",
+              "name": "Challenge"
+            },
+            {
+              "id": "IQC2026S2",
+              "name": "International Quant Championship 2026 Stage 2"
+            }
+          ]
+        }
+      ]
+    },
+    "os": null,
+    "train": {
+      "pnl": 7874785,
+      "bookSize": 20000000,
+      "longCount": 1552,
+      "shortCount": 1510,
+      "turnover": 0.8177,
+      "returns": 0.1997,
+      "drawdown": 0.1577,
+      "margin": 0.000488,
+      "fitness": 0.56,
+      "sharpe": 1.14,
+      "startDate": "2019-01-01"
+    },
+    "test": {
+      "pnl": 4059416,
+      "bookSize": 20000000,
+      "longCount": 1578,
+      "shortCount": 1526,
+      "turnover": 0.8204,
+      "returns": 0.4043,
+      "drawdown": 0.064,
+      "margin": 0.000986,
+      "fitness": 2.08,
+      "sharpe": 2.97,
+      "startDate": "2022-12-31"
+    },
+    "prod": null,
+    "competitions": null,
+    "themes": null,
+    "pyramids": null,
+    "pyramidThemes": null,
+    "team": null,
+    "origin": "PLATFORM"
+  }
+]

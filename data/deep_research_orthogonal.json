@@ -1,0 +1,240 @@
+{
+  "summary": "Deep research harness — fan-out web searches, fetch sources, adversarially verify claims, synthesize a cited report.",
+  "agentCount": 105,
+  "logs": [
+    "Q: For WorldQuant BRAIN USA delay-1 equity alphas (Fast Expression language), what …",
+    "Decomposed into 6 angles: academic/anomaly literature, options-implied & risk factors, seasonality & analyst breadth, practitioner/WorldQuant BRAIN implementation, community/forum guidance, multi-factor composite construction",
+    "multi-factor composite construction: 6 results",
+    "community/forum guidance: 6 results",
+    "academic/anomaly literature: 6 results",
+    "academic/anomaly literature: 4 novel (2 filtered)",
+    "seasonality & analyst breadth: 6 results",
+    "seasonality & analyst breadth: 3 novel (3 filtered)",
+    "practitioner/WorldQuant BRAIN implementation: 6 results",
+    "practitioner/WorldQuant BRAIN implementation: 0 novel (6 filtered)",
+    "options-implied & risk factors: 6 results",
+    "options-implied & risk factors: 3 novel (3 filtered)",
+    "Fetched 22 sources → 106 claims → verifying top 25",
+    "\"Of 447 anomaly variables tested with NYSE breakpoi…\": 3-0 ✓",
+    "\"Investment-style anomalies (net stock issues Nsi, …\": 2-1 ✓",
+    "\"Post-earnings-announcement drift measured as cumul…\": 3-0 ✓",
+    "\"Idiosyncratic-volatility / volatility anomalies la…\": 2-1 ✓",
+    "\"The standard PEAD hedge strategy (buy top SUE deci…\": 2-1 ✓",
+    "\"SUE is constructed as (Actual Earnings - Expected …\": 3-0 ✓",
+    "\"The drift accrues over a multi-week horizon: retur…\": 3-0 ✓",
+    "\"The well-documented cross-sectional return predict…\": 3-0 ✓",
+    "\"Excluding high-borrow-fee (hard-to-borrow) stocks …\": 3-0 ✓",
+    "\"The US-equity Betting-Against-Beta (BAB) factor — …\": 1-2 ✗",
+    "\"Pre-ranking betas are estimated from rolling regre…\": 3-0 ✓",
+    "\"A 'Betting Against Bad Beta' (BABB) strategy that …\": 3-0 ✓",
+    "\"The BAB construction that works is NOT a dollar-ne…\": 3-0 ✓",
+    "\"The improved BABB factor still has a gross Sharpe …\": 3-0 ✓",
+    "\"Different seasonality strategies are at best weakl…\": 3-0 ✓",
+    "\"A long-short cross-sectional strategy that selects…\": 2-1 ✓",
+    "\"Adding an HML-style seasonality factor to a market…\": 3-0 ✓",
+    "\"A fundamental value alpha constructed as the z-sco…\": 0-3 ✗",
+    "\"The official BRAIN guidance frames the cash-flow v…\": 0-3 ✗",
+    "\"MSCI's multi-factor composite combines four equal-…\": 2-1 ✓",
+    "\"MSCI's Core Multi-Factor composite (Alpha Score) c…\": 3-0 ✓",
+    "\"MSCI standardizes each component descriptor into a…\": 3-0 ✓",
+    "\"MSCI's standardization recipe winsorizes every fac…\": 3-0 ✓",
+    "\"MSCI's Quality factor composite is built from five…\": 3-0 ✓",
+    "\"The balance-sheet accrual signal (Sloan-style) ear…\": 1-2 ✗",
+    "Verify done: 25 claims → 21 confirmed, 4 killed"
+  ],
+  "result": {
+    "question": "For WorldQuant BRAIN USA delay-1 equity alphas (Fast Expression language), what specific, implementable cross-sectional signals are (a) genuinely LOW-CORRELATION to short-term price reversal and to volume-based signals, AND (b) historically strong enough on US large-cap (TOP3000) to achieve Sharpe > 1.25 with turnover under 35%? I have already found that simple single-ratio fundamental/value/analyst/options signals are too weak (Sharpe ~0.3-0.5) and that candle/VWAP/overnight/lottery signals collapse onto reversal (correlation 0.7+). I need orthogonal mechanisms that genuinely work: focus on (1) post-earnings-announcement drift and earnings-quality/accruals construction details, (2) net stock issuance / asset growth / investment factors, (3) options-implied signals (volatility skew, IV-HV spread, term structure) and how to construct them to pass, (4) seasonality (industry momentum, turn-of-month, 52-week-high), (5) analyst revision / dispersion done as breadth composites, (6) betting-against-beta / idiosyncratic-volatility construction that actually delivers Sharpe>1, (7) any documented multi-factor COMPOSITE construction recipes (standardization, winsorization, coverage handling) that reach Sharpe>1.25 on liquid US equities. Cite concrete formulas, the academic anomaly each maps to, typical Sharpe/turnover, and the practical construction tricks (neutralization, decay, ranking) that make them submittable on WorldQuant BRAIN. Also include any WorldQuant BRAIN community/forum/blog guidance on finding low-self-correlation submittable alphas beyond price-volume.",
+    "summary": "Orthogonal BRAIN alphas beyond price-volume: Abr-PEAD, issuance/asset-growth, same-calendar-month seasonality, beta-neutral BAB; avoid naive low-vol and single options IV-spread/skew; combine into one winsorized sector-neutral composite to chase Sharpe-above-1.25.",
+    "findings": [
+      {
+        "claim": "The four genuinely orthogonal, large-cap-robust mechanisms are: (1) post-earnings drift on announcement-window cumulative abnormal returns Abr (not raw SUE, which collapses under the q-factor model); (2) the investment/issuance family (net stock issuance, composite equity issuance Cei, asset growth I/A), the single most robust anomaly category at 71 percent replication, priced by an investment factor; (3) same-calendar-month return seasonality (about 13 percent/yr, US 1963-2011), which lifts ex-post max Sharpe from 1.04 to 1.67; and (4) a beta-neutral betting-against-beta tilt (improved Bad-Beta only gross Sharpe about 1.09; BRAIN proxy = rank of negative rolling beta). AVOID on TOP3000 easy-to-borrow: naive idiosyncratic-vol/low-vol (15 of 16 vol measures insignificant value-weighted) and single options IV-spread/skew (a stock-borrow-fee proxy, two-thirds of edge lost excluding the roughly 7 percent high-fee names). MSCI composite template: equal-weight standardized factor z-scores, re-standardize Value/Quality within sector, winsorize plus/minus 3, missing to zero, minimum one factor; Quality = 0.25 Profitability + 0.25 Investment-Quality + 0.25 Earnings-Quality minus 0.125 Earnings-Variability minus 0.125 Leverage.",
+        "confidence": "high",
+        "sources": [
+          "https://www.nber.org/system/files/working_papers/w23394/w23394.pdf",
+          "https://jkatz.caltech.edu/documents/28622/peads.pdf",
+          "https://www.nber.org/system/files/working_papers/w20815/w20815.pdf",
+          "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf",
+          "https://arxiv.org/html/2409.00416v1",
+          "https://www.sciencedirect.com/science/article/pii/S0304405X25001618",
+          "https://www.msci.com/documents/10199/ecc2cfae-0766-fa4f-8ce5-0fc3028272f3"
+        ],
+        "evidence": "HXZ Replicating Anomalies (NBER w23394, RFS 2020): Abr q-alphas survive (0.66/0.27/0.23 percent, t=4.49/2.41/2.65), SUE q-alpha 0.05 percent (t=0.4); Cei minus 0.56 percent/month (loading minus 1.04), I/A minus 0.46 percent; 15 of 16 vol measures insignificant, Ivff minus 0.51 percent vs original minus 1.06 percent. Keloharju-Linnainmaa-Nyberg (NBER w20815, JF 2016): seasonality 1.04 to 1.67. Frazzini-Pedersen (NBER w16601) and Herculano (arXiv 2409.00416): BAB beta-neutral, BABB 1.09. Muravyev-Pearson-Pollet (JFE 2025): borrow-fee proxy. MSCI Core MF 2025: composite recipe. Votes 2-1/3-0.",
+        "vote": "3-0"
+      }
+    ],
+    "caveats": "No single signal is proven to hit Sharpe-above-1.25 / turnover-below-35-percent on TOP3000 large-cap delay-1; all are GROSS in-sample monthly value-weighted long-short academic factors with high turnover, so combine them. Asset growth is weak in big stocks; seasonality requires about 100 percent monthly turnover; conditional IVOL (Stambaugh-Yu-Yuan 2015) can work where unconditional fails. REFUTED: BRAIN-blog cash-flow Sharpe about 2.03 (0-3), FP BAB 0.75 (1-2), Sloan accrual about 0.34 (1-2); do not trust worldquantbrain.com/alpha-examples. No BRAIN community/forum guidance survived verification.",
+    "openQuestions": [
+      "Realistic NET low-turnover out-of-sample Sharpe of a winsorized sector-neutral composite of these orthogonal channels (Abr-PEAD, net-issuance/asset-growth, same-month seasonality, beta-neutral low-beta) on TOP3000 delay-1; does it reach 1.25 where no single one does?",
+      "Do IV-HV spread and options term-structure signals (untested by Muravyev-Pearson-Pollet), or a conditional IVOL construction, survive on easy-to-borrow TOP3000 as BRAIN alphas?",
+      "Is there genuine WorldQuant BRAIN community/forum guidance on low-self-correlation submittable alphas beyond price-volume? The only platform source found was refuted."
+    ],
+    "refuted": [
+      {
+        "claim": "The US-equity Betting-Against-Beta (BAB) factor — long a beta-1-leveraged portfolio of low-beta stocks and short a de-leveraged portfolio of high-beta stocks — realizes a Sharpe ratio of 0.75 over 1926-2009, with significant 1-, 3-, 4-, and 5-factor alphas (controlling for market, value, size, momentum, liquidity), positive in each of four 20-year sub-periods. This maps to the leverage-aversion / low-beta anomaly and establishes that a properly-leveraged low-beta long/short construction (not a raw beta sort) is what delivers the Sharpe.",
+        "vote": "1-2",
+        "source": "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf"
+      },
+      {
+        "claim": "A fundamental value alpha constructed as the z-score of operating cash flow divided by market cap over a trailing 60 trading days, neutralized to the market and run on the TOP3000 US universe, achieves a Sharpe of ~2.03 with ~9% returns and 29% turnover — directly demonstrating a fundamental cash-flow-to-price signal clearing Sharpe>1.25 and turnover<35% on US large-cap.",
+        "vote": "0-3",
+        "source": "https://worldquantbrain.com/alpha-examples"
+      },
+      {
+        "claim": "The official BRAIN guidance frames the cash-flow value signal as a time-series improvement signal (ratio improving over a 60-day window implies outperformance / long), rather than a single-snapshot ratio — implying the construction trick of using a trailing z-score of a fundamental ratio is what lifts a weak single-ratio fundamental into a high-Sharpe alpha.",
+        "vote": "0-3",
+        "source": "https://worldquantbrain.com/alpha-examples"
+      },
+      {
+        "claim": "The balance-sheet accrual signal (Sloan-style) earns only ~7.5% per annum with ~10.26% volatility and a Sharpe ratio of 0.34, with a -35.58% max drawdown, over the 1966-2003 US backtest — confirming simple single-ratio accrual/earnings-quality signals are too weak (Sharpe ~0.3) for a Sharpe>1.25 target.",
+        "vote": "1-2",
+        "source": "https://quantpedia.com/strategies/accrual-anomaly"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.nber.org/system/files/working_papers/w23394/w23394.pdf",
+        "quality": "primary",
+        "angle": "academic/anomaly literature",
+        "claimCount": 5
+      },
+      {
+        "url": "https://jkatz.caltech.edu/documents/28622/peads.pdf",
+        "quality": "primary",
+        "angle": "academic/anomaly literature",
+        "claimCount": 5
+      },
+      {
+        "url": "https://quantpedia.com/strategies/accrual-anomaly",
+        "quality": "secondary",
+        "angle": "academic/anomaly literature",
+        "claimCount": 5
+      },
+      {
+        "url": "https://quantpedia.com/strategies/asset-growth-effect",
+        "quality": "secondary",
+        "angle": "academic/anomaly literature",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0304405X25001618",
+        "quality": "primary",
+        "angle": "options-implied & risk factors",
+        "claimCount": 4
+      },
+      {
+        "url": "https://www.nber.org/system/files/working_papers/w16601/w16601.pdf",
+        "quality": "primary",
+        "angle": "options-implied & risk factors",
+        "claimCount": 5
+      },
+      {
+        "url": "https://arxiv.org/html/2409.00416v1",
+        "quality": "primary",
+        "angle": "options-implied & risk factors",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.nber.org/system/files/working_papers/w20815/w20815.pdf",
+        "quality": "primary",
+        "angle": "seasonality & analyst breadth",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.millstreetresearch.com/do-analyst-estimate-revisions-still-help-forecast-relative-stock-returns/",
+        "quality": "secondary",
+        "angle": "seasonality & analyst breadth",
+        "claimCount": 5
+      },
+      {
+        "url": "https://github.com/jglazar/notes/blob/main/quant_interview/worldquant_seminar.md",
+        "quality": "blog",
+        "angle": "seasonality & analyst breadth",
+        "claimCount": 5
+      },
+      {
+        "url": "https://github.com/jglazar/notes/blob/main/quant_interview/alpha_ideas.md",
+        "quality": "blog",
+        "angle": "community/forum guidance",
+        "claimCount": 5
+      },
+      {
+        "url": "https://jglazar.github.io/projects/wq_project/",
+        "quality": "blog",
+        "angle": "community/forum guidance",
+        "claimCount": 5
+      },
+      {
+        "url": "https://github.com/parthjn2709/worldquant-iqc-2026-alphas",
+        "quality": "forum",
+        "angle": "community/forum guidance",
+        "claimCount": 5
+      },
+      {
+        "url": "https://medium.com/@mapongo/worldquant-brain-how-to-apply-the-simulation-environment-settings-9dc232831bb6",
+        "quality": "blog",
+        "angle": "community/forum guidance",
+        "claimCount": 4
+      },
+      {
+        "url": "https://worldquantbrain.com/alpha-examples",
+        "quality": "primary",
+        "angle": "community/forum guidance",
+        "claimCount": 5
+      },
+      {
+        "url": "https://github.com/alexisdpc/WorldQuant-alpha-trading",
+        "quality": "blog",
+        "angle": "community/forum guidance",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.msci.com/eqb/methodology/meth_docs/MSCI_Diversified_Multiple_Factor_Indexes_Methodology_September_2015.pdf",
+        "quality": "primary",
+        "angle": "multi-factor composite construction",
+        "claimCount": 5
+      },
+      {
+        "url": "https://medium.com/@aditrizky052/advanced-factor-construction-harvesting-bf1b3c1a6b35",
+        "quality": "blog",
+        "angle": "multi-factor composite construction",
+        "claimCount": 5
+      },
+      {
+        "url": "https://portfoliooptimizer.io/blog/residualization-of-risk-factors-examples-and-pitfalls/",
+        "quality": "blog",
+        "angle": "multi-factor composite construction",
+        "claimCount": 5
+      },
+      {
+        "url": "https://www.worldquant.com/brain/iqc-guidelines/",
+        "quality": "primary",
+        "angle": "multi-factor composite construction",
+        "claimCount": 3
+      },
+      {
+        "url": "https://www.msci.com/documents/10199/ecc2cfae-0766-fa4f-8ce5-0fc3028272f3",
+        "quality": "primary",
+        "angle": "multi-factor composite construction",
+        "claimCount": 5
+      },
+      {
+        "url": "https://medium.com/@BQuant/how-to-do-factor-backtesting-using-composite-factor-2d5d09c2e517",
+        "quality": "blog",
+        "angle": "multi-factor composite construction",
+        "claimCount": 5
+      }
+    ],
+    "stats": {
+      "angles": 6,
+      "sourcesFetched": 22,
+      "claimsExtracted": 106,
+      "claimsVerified": 25,
+      "confirmed": 21,
+      "killed": 4,
+      "afterSynthesis": 1,
+      "urlDupes": 6,
+      "budgetDropped": 8,
+      "agentCalls": 105
+    }
+  }
+}
